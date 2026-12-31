@@ -293,6 +293,34 @@ abstract final class PrepositionData {
       commonMistake: 'She walked through the zebra crossing.',
       correctUsage: 'She walked across the zebra crossing.',
     ),
+    PrepositionLesson(
+      id: 'dir_toward',
+      word: 'toward',
+      category: PrepositionCategory.direction,
+      summary: 'Moving in the general direction of a target',
+      rule: 'Use "toward" (or "towards") to show movement in the direction of someone or something without guaranteeing arrival.',
+      tip: 'Facing or heading that way → "toward".',
+      examples: [
+        PrepositionExample(sentence: 'He walked toward the main auditorium.', highlight: 'toward', note: 'Heading in direction'),
+        PrepositionExample(sentence: 'The puppy ran toward the gate.', highlight: 'toward', note: 'Approaching'),
+      ],
+      commonMistake: 'She ran on the exit door quickly.',
+      correctUsage: 'She ran toward the exit door quickly.',
+    ),
+    PrepositionLesson(
+      id: 'dir_along',
+      word: 'along',
+      category: PrepositionCategory.direction,
+      summary: 'Moving in a line beside or following a path',
+      rule: 'Use "along" for movement following the length of a road, river, hallway, or beach.',
+      tip: 'Picture walking parallel to a line → "along".',
+      examples: [
+        PrepositionExample(sentence: 'We cycled along the canal path.', highlight: 'along', note: 'Following a path'),
+        PrepositionExample(sentence: 'Trees grow along both sides of the street.', highlight: 'along', note: 'Following a line'),
+      ],
+      commonMistake: 'They jogged across the shoreline edge all morning.',
+      correctUsage: 'They jogged along the shoreline all morning.',
+    ),
 
     // Cause & Agent
     PrepositionLesson(
@@ -580,6 +608,26 @@ abstract final class PrepositionData {
       options: ['after', 'on', 'since', 'between'],
       correctAnswer: 'after',
       explanation: 'Use "after" when one event follows another in time.',
+      difficulty: 'Easy',
+    ),
+    PracticeQuestion(
+      id: 'q21',
+      category: PrepositionCategory.direction,
+      sentenceBefore: 'They strolled',
+      sentenceAfter: 'the quiet beach at sunset.',
+      options: ['along', 'under', 'at', 'since'],
+      correctAnswer: 'along',
+      explanation: 'Use "along" for movement following the length of a path or shoreline.',
+      difficulty: 'Easy',
+    ),
+    PracticeQuestion(
+      id: 'q22',
+      category: PrepositionCategory.direction,
+      sentenceBefore: 'The students hurried',
+      sentenceAfter: 'the science lab before the bell.',
+      options: ['toward', 'during', 'among', 'by'],
+      correctAnswer: 'toward',
+      explanation: 'Use "toward" to show movement in the direction of a place.',
       difficulty: 'Easy',
     ),
   ];
