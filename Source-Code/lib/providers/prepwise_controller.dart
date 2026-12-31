@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/preposition_data.dart';
+import '../models/auth_models.dart';
 import '../models/preposition_models.dart';
 
 class PrepwiseController extends ChangeNotifier {
@@ -11,16 +12,29 @@ class PrepwiseController extends ChangeNotifier {
   static const _bookmarkedKey = 'prepwise_bookmarked_lessons';
   static const _historyKey = 'prepwise_quiz_history';
   static const _darkModeKey = 'prepwise_dark_mode';
+  static const _usersKey = 'prepwise_registered_users';
+  static const _activeUserKey = 'prepwise_active_user_email';
 
   final Set<String> _completedLessonIds = <String>{};
   final Set<String> _bookmarkedLessonIds = <String>{};
   final List<QuizSessionRecord> _history = <QuizSessionRecord>[];
+  final List<PrepwiseUser> _users = <PrepwiseUser>[];
+  String? _activeUserEmail;
   ThemeMode _themeMode = ThemeMode.light;
   bool _loaded = false;
 
   Set<String> get completedLessonIds => Set.unmodifiable(_completedLessonIds);
   Set<String> get bookmarkedLessonIds => Set.unmodifiable(_bookmarkedLessonIds);
   List<QuizSessionRecord> get history => List.unmodifiable(_history);
+  PrepwiseUser? get currentUser {
+    if (_activeUserEmail == null) return null;
+    for (final user in _users) {
+      if (user.email == _activeUserEmail) return user;
+    }
+    return null;
+  }
+
+  bool get isLoggedIn => currentUser != null;
   ThemeMode get themeMode => _themeMode;
   bool get isDarkMode => _themeMode == ThemeMode.dark;
   bool get isLoaded => _loaded;
@@ -93,6 +107,15 @@ class PrepwiseController extends ChangeNotifier {
               .map((entry) => QuizSessionRecord.fromJson(jsonDecode(entry) as Map<String, dynamic>))
               .toList(),
         );
+      final rawUsers = prefs.getStringList(_usersKey) ?? const <String>[];
+      _users
+        ..clear()
+        ..addAll(
+          rawUsers
+              .map((entry) => PrepwiseUser.fromJson(jsonDecode(entry) as Map<String, dynamic>))
+              .toList(),
+        );
+      _activeUserEmail = prefs.getString(_activeUserKey);
       final dark = prefs.getBool(_darkModeKey);
       if (dark != null) {
         _themeMode = dark ? ThemeMode.dark : ThemeMode.light;
@@ -158,6 +181,86 @@ class PrepwiseController extends ChangeNotifier {
         _historyKey,
         _history.map((item) => jsonEncode(item.toJson())).toList(),
       );
+    } catch (_) {}
+  }
+
+  // Local demo digest so plaintext passwords are never saved directly.
+  // Note: for production multi-user auth, replace with server-side authentication.
+  String _digestPassword(String email, String password) {
+    final input = 'prepwise::${email.trim().toLowerCase()}::$password';
+    var hash = 0x811c9dc5;
+    for (final unit in input.codeUnits) {
+      hash ^= unit;
+      hash = (hash * 0x01000193) & 0xffffffff;
+    }
+    return hash.toRadixString(16).padLeft(8, '0');
+  }
+
+  Future<AuthResult> registerUser({
+    required String name,
+    required String email,
+    required String password,
+  }) async {
+    final normalizedEmail = email.trim().toLowerCase();
+    final exists = _users.any((u) => u.email == normalizedEmail);
+    if (exists) {
+      return const AuthResult.failure('An account with this email already exists.');
+    }
+
+    final user = PrepwiseUser(
+      name: name.trim(),
+      email: normalizedEmail,
+      passwordDigest: _digestPassword(normalizedEmail, password),
+      createdAt: DateTime.now(),
+    );
+    _users.add(user);
+    _activeUserEmail = normalizedEmail;
+    notifyListeners();
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setStringList(
+        _usersKey,
+        _users.map((u) => jsonEncode(u.toJson())).toList(),
+      );
+      await prefs.setString(_activeUserKey, normalizedEmail);
+    } catch (_) {}
+    return const AuthResult.ok();
+  }
+
+  Future<AuthResult> loginUser({
+    required String email,
+    required String password,
+  }) async {
+    final normalizedEmail = email.trim().toLowerCase();
+    PrepwiseUser? found;
+    for (final user in _users) {
+      if (user.email == normalizedEmail) {
+        found = user;
+        break;
+      }
+    }
+    if (found == null) {
+      return const AuthResult.failure('No account found for this email. Please register first.');
+    }
+    final digest = _digestPassword(normalizedEmail, password);
+    if (found.passwordDigest != digest) {
+      return const AuthResult.failure('Incorrect password. Please try again.');
+    }
+    _activeUserEmail = normalizedEmail;
+    notifyListeners();
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_activeUserKey, normalizedEmail);
+    } catch (_) {}
+    return const AuthResult.ok();
+  }
+
+  Future<void> logoutUser() async {
+    _activeUserEmail = null;
+    notifyListeners();
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.remove(_activeUserKey);
     } catch (_) {}
   }
 

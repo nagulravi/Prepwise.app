@@ -16,6 +16,7 @@ class HomeScreen extends StatelessWidget {
     required this.onOpenSaved,
     required this.onOpenCategory,
     required this.onOpenMenu,
+    required this.onOpenAuth,
   });
 
   final PrepwiseController controller;
@@ -25,6 +26,7 @@ class HomeScreen extends StatelessWidget {
   final VoidCallback onOpenSaved;
   final ValueChanged<PrepositionCategory> onOpenCategory;
   final VoidCallback onOpenMenu;
+  final VoidCallback onOpenAuth;
 
   String _greetingText() {
     final hour = DateTime.now().hour;
@@ -85,13 +87,30 @@ class HomeScreen extends StatelessWidget {
                 onPressed: controller.toggleTheme,
                 icon: Icon(controller.isDarkMode ? Icons.light_mode_rounded : Icons.dark_mode_rounded),
               ),
+              const SizedBox(width: 8),
+              IconButton.filledTonal(
+                tooltip: controller.isLoggedIn ? 'Account (${controller.currentUser!.firstName})' : 'Sign in or register',
+                onPressed: onOpenAuth,
+                icon: controller.isLoggedIn
+                    ? Text(
+                        controller.currentUser!.initials,
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w800,
+                          color: colors.primary,
+                        ),
+                      )
+                    : const Icon(Icons.person_outline_rounded),
+              ),
             ],
           ),
           const SizedBox(height: 20),
 
           // Welcome message block
           Text(
-            '${_greetingText()}, welcome to Prepwise!',
+            controller.isLoggedIn
+                ? '${_greetingText()}, ${controller.currentUser!.firstName}!'
+                : '${_greetingText()}, welcome to Prepwise!',
             style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 4),

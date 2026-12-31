@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'models/preposition_models.dart';
 import 'providers/prepwise_controller.dart';
+import 'screens/auth_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/learn_screen.dart';
 import 'screens/practice_screen.dart';
@@ -18,6 +19,7 @@ class PrepwiseApp extends StatefulWidget {
 }
 
 class _PrepwiseAppState extends State<PrepwiseApp> {
+  final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   late final PrepwiseController _controller;
   bool _ownsController = false;
@@ -59,6 +61,17 @@ class _PrepwiseAppState extends State<PrepwiseApp> {
     _selectTab(1, category: category);
   }
 
+  void _openAuth({AuthMode mode = AuthMode.login}) {
+    _navigatorKey.currentState?.push(
+      MaterialPageRoute<bool>(
+        builder: (_) => AuthScreen(
+          controller: _controller,
+          initialMode: mode,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -73,6 +86,7 @@ class _PrepwiseAppState extends State<PrepwiseApp> {
             onOpenSaved: () => _selectTab(1, savedOnly: true),
             onOpenCategory: _openCategory,
             onOpenMenu: () => _scaffoldKey.currentState?.openDrawer(),
+            onOpenAuth: () => _openAuth(mode: AuthMode.login),
           ),
           LearnScreen(
             controller: _controller,
@@ -84,6 +98,7 @@ class _PrepwiseAppState extends State<PrepwiseApp> {
         ];
 
         return MaterialApp(
+          navigatorKey: _navigatorKey,
           title: 'Prepwise',
           debugShowCheckedModeBanner: false,
           theme: AppTheme.light,
@@ -97,6 +112,10 @@ class _PrepwiseAppState extends State<PrepwiseApp> {
               onDestinationSelected: (index) {
                 _scaffoldKey.currentState?.closeDrawer();
                 _selectTab(index);
+              },
+              onOpenAuth: (mode) {
+                _scaffoldKey.currentState?.closeDrawer();
+                _openAuth(mode: mode);
               },
             ),
             body: IndexedStack(index: _selectedIndex, children: screens),
@@ -138,11 +157,13 @@ class _PrepwiseDrawer extends StatelessWidget {
     required this.controller,
     required this.selectedIndex,
     required this.onDestinationSelected,
+    required this.onOpenAuth,
   });
 
   final PrepwiseController controller;
   final int selectedIndex;
   final ValueChanged<int> onDestinationSelected;
+  final ValueChanged<AuthMode> onOpenAuth;
 
   @override
   Widget build(BuildContext context) {
@@ -224,6 +245,65 @@ class _PrepwiseDrawer extends StatelessWidget {
             onChanged: (_) => controller.toggleTheme(),
           ),
         ),
+        const Padding(
+          padding: EdgeInsets.fromLTRB(28, 6, 28, 6),
+          child: Divider(),
+        ),
+        if (controller.isLoggedIn) ...[
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: ListTile(
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+              leading: CircleAvatar(
+                child: Text(
+                  controller.currentUser!.initials,
+                  style: const TextStyle(fontWeight: FontWeight.w800),
+                ),
+              ),
+              title: Text(
+                controller.currentUser!.name,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+              subtitle: Text(
+                controller.currentUser!.email,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: ListTile(
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+              leading: const Icon(Icons.logout_rounded),
+              title: const Text('Sign Out'),
+              onTap: () async {
+                Navigator.of(context).pop();
+                await controller.logoutUser();
+              },
+            ),
+          ),
+        ] else ...[
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: ListTile(
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+              leading: const Icon(Icons.login_rounded),
+              title: const Text('Sign In'),
+              onTap: () => onOpenAuth(AuthMode.login),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: ListTile(
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+              leading: const Icon(Icons.person_add_alt_1_rounded),
+              title: const Text('Create Account'),
+              onTap: () => onOpenAuth(AuthMode.register),
+            ),
+          ),
+        ],
       ],
     );
   }
