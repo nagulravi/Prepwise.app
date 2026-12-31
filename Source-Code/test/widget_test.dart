@@ -5,23 +5,40 @@ import 'package:prepwise/app.dart';
 import 'package:prepwise/providers/prepwise_controller.dart';
 
 void main() {
-  testWidgets('Prepwise shell renders bottom navigation and home hero', (tester) async {
+  testWidgets('Prepwise home displays app name, welcome message, and quick menu', (tester) async {
     final controller = PrepwiseController();
     await tester.pumpWidget(PrepwiseApp(controller: controller));
 
     expect(find.text('Prepwise'), findsOneWidget);
+    expect(find.textContaining('welcome to Prepwise!'), findsOneWidget);
+    expect(find.text('Quick Menu'), findsOneWidget);
     expect(find.text('Start Quick Quiz'), findsOneWidget);
-    expect(find.text('Home'), findsOneWidget);
-    expect(find.text('Learn'), findsOneWidget);
-    expect(find.text('Practice'), findsOneWidget);
-    expect(find.text('Progress'), findsOneWidget);
+    expect(find.text('Browse Lessons'), findsOneWidget);
+    expect(find.text('Saved'), findsOneWidget);
+  });
+
+  testWidgets('Navigation drawer menu opens and switches tabs', (tester) async {
+    final controller = PrepwiseController();
+    await tester.pumpWidget(PrepwiseApp(controller: controller));
+
+    await tester.tap(find.byTooltip('Open navigation menu'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Learn Guide'), findsOneWidget);
+    expect(find.text('Practice Studio'), findsOneWidget);
+    expect(find.text('Progress Tracker'), findsOneWidget);
+    expect(find.text('Dark Mode'), findsOneWidget);
+
+    await tester.tap(find.text('Practice Studio'));
+    await tester.pumpAndSettle();
+    expect(find.text('Mixed Challenge'), findsOneWidget);
   });
 
   testWidgets('Learn tab displays lessons and filters by search query', (tester) async {
     final controller = PrepwiseController();
     await tester.pumpWidget(PrepwiseApp(controller: controller));
 
-    await tester.tap(find.text('Learn'));
+    await tester.tap(find.text('Learn').last);
     await tester.pumpAndSettle();
 
     expect(find.text('Learn Guide'), findsOneWidget);
@@ -36,7 +53,7 @@ void main() {
     final controller = PrepwiseController();
     await tester.pumpWidget(PrepwiseApp(controller: controller));
 
-    await tester.tap(find.text('Practice'));
+    await tester.tap(find.text('Practice').last);
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Mixed Challenge'));

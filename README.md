@@ -2,8 +2,8 @@
 
 > **Platform:** Android & Web (Flutter)  
 > **Package ID:** `com.example.prepwise`  
-> **Version:** `v1.0.0` (Prompt 1 Milestone)  
-> **Status:** In Progress — Core app & learning flows built
+> **Version:** `v1.0.0` (Prompt 2 Milestone)  
+> **Status:** In Progress — Enhanced Home page & navigation menu built
 
 ---
 
@@ -31,9 +31,10 @@
 
 ---
 
-## Key Features (Prompt 1)
+## Key Features
 
-- **Home Dashboard:** Hero practice banner, daily streak / learned count / accuracy stat cards, category mastery grid, light/dark mode toggle, and a **Preposition of the Day** spotlight.
+- **Home Dashboard & Welcome Experience:** Branded **Prepwise** header with hamburger menu button, dynamic time-of-day welcome message, decorated hero banner with mastery progress bar, **Start Quick Quiz** / **Browse Lessons** CTAs, **Quick Menu** shortcuts (*Learn*, *Practice*, *Saved*, *Progress*), daily streak / learned count / accuracy stat cards, category mastery grid, light/dark mode toggle, and **Preposition of the Day**.
+- **Navigation Menu & Drawer:** Responsive Material 3 bottom `NavigationBar` paired with a slide-out `NavigationDrawer` containing app branding, mastered lessons count, destinations, and Dark Mode toggle.
 - **Learn Guide:** 20 curated offline lessons across **Place**, **Time**, **Direction**, and **Cause & Agent**, with live search, category filter chips, saved/bookmark filter, and rich bottom-sheet detail views showing rules, memory tips, examples, and *Incorrect vs. Correct* comparisons.
 - **Practice Studio:** 16 fill-in-the-blank quiz questions runnable as a **Mixed Challenge** or by category, featuring real-time green/red feedback, grammar explanations, score tracking, and missed-question review.
 - **Progress Tracker:** Overall mastery ring, per-category progress bars, quick-access bookmarked lesson chips, recent quiz session history, and local progress reset confirmation.
@@ -102,5 +103,6 @@ flutter run
 | Prompt | Milestone | Summary |
 |---|---|---|
 | Prompt 1 | Core Prepwise App | Built modern Material 3 Home, Learn, Practice, and Progress screens with 20 lessons, 16 quiz questions, dark mode, and offline persistence. |
+| Prompt 2 | Home Page & Navigation Menu | Redesigned Home with Prepwise branding, time-of-day welcome message, mastery hero banner, Quick Menu tiles, Saved deep link, and Material 3 slide-out `NavigationDrawer`. |
 
 Full commit-by-commit progression history is recorded in [CHANGELOG.md](CHANGELOG.md).

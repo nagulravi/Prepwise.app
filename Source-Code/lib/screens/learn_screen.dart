@@ -11,10 +11,12 @@ class LearnScreen extends StatefulWidget {
     super.key,
     required this.controller,
     this.initialCategory,
+    this.initialBookmarksOnly = false,
   });
 
   final PrepwiseController controller;
   final PrepositionCategory? initialCategory;
+  final bool initialBookmarksOnly;
 
   @override
   State<LearnScreen> createState() => _LearnScreenState();
@@ -30,6 +32,7 @@ class _LearnScreenState extends State<LearnScreen> {
   void initState() {
     super.initState();
     _selectedCategory = widget.initialCategory;
+    _bookmarksOnly = widget.initialBookmarksOnly;
   }
 
   @override
@@ -37,6 +40,9 @@ class _LearnScreenState extends State<LearnScreen> {
     super.didUpdateWidget(oldWidget);
     if (widget.initialCategory != oldWidget.initialCategory) {
       _selectedCategory = widget.initialCategory;
+    }
+    if (widget.initialBookmarksOnly != oldWidget.initialBookmarksOnly) {
+      _bookmarksOnly = widget.initialBookmarksOnly;
     }
   }
 
