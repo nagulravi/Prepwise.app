@@ -4,6 +4,7 @@ import '../data/preposition_data.dart';
 import '../models/preposition_models.dart';
 import '../providers/prepwise_controller.dart';
 import '../theme/app_theme.dart';
+import '../widgets/answer_feedback_banner.dart';
 
 class FillInBlankScreen extends StatefulWidget {
   const FillInBlankScreen({
@@ -316,26 +317,11 @@ class _FillInBlankScreenState extends State<FillInBlankScreen> {
                 ],
               )
             else ...[
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: (_isCorrect ? AppTheme.successGreen : AppTheme.accentRose).withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      _isCorrect ? 'Correct! Great job!' : 'Answer: "${question.correctAnswer}"',
-                      style: theme.textTheme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.w800,
-                        color: _isCorrect ? AppTheme.successGreen : AppTheme.accentRose,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(question.explanation, style: theme.textTheme.bodyMedium),
-                  ],
-                ),
+              AnswerFeedbackBanner(
+                isCorrect: _isCorrect,
+                correctAnswer: question.correctAnswer,
+                userAnswer: _inputController.text,
+                explanation: question.explanation,
               ),
               const SizedBox(height: 14),
               FilledButton.icon(

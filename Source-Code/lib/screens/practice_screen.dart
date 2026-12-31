@@ -4,6 +4,7 @@ import '../data/preposition_data.dart';
 import '../models/preposition_models.dart';
 import '../providers/prepwise_controller.dart';
 import '../theme/app_theme.dart';
+import '../widgets/answer_feedback_banner.dart';
 import 'fill_in_blank_screen.dart';
 
 class PracticeScreen extends StatefulWidget {
@@ -551,36 +552,11 @@ class _PracticeScreenState extends State<PracticeScreen> {
           }),
           if (answered) ...[
             const SizedBox(height: 6),
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: (isCorrect ? AppTheme.successGreen : AppTheme.accentAmber).withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Icon(
-                        isCorrect ? Icons.celebration_rounded : Icons.lightbulb_rounded,
-                        color: isCorrect ? AppTheme.successGreen : AppTheme.accentAmber,
-                        size: 20,
-                      ),
-                      const SizedBox(width: 8),
-                      Text(
-                        isCorrect ? 'Spot on!' : 'Good try — here is why:',
-                        style: theme.textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.w800,
-                          color: isCorrect ? AppTheme.successGreen : AppTheme.accentAmber,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 6),
-                  Text(question.explanation, style: theme.textTheme.bodyMedium),
-                ],
-              ),
+            AnswerFeedbackBanner(
+              isCorrect: isCorrect,
+              correctAnswer: question.correctAnswer,
+              userAnswer: _selectedAnswer,
+              explanation: question.explanation,
             ),
             const SizedBox(height: 16),
             FilledButton.icon(

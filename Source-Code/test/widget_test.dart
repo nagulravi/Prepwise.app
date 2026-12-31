@@ -71,7 +71,7 @@ void main() {
     await tester.drag(find.byType(ListView).last, const Offset(0, -300));
     await tester.pumpAndSettle();
 
-    expect(find.text('Spot on!'), findsOneWidget);
+    expect(find.text('Correct answer!'), findsOneWidget);
     expect(find.text('Next Question'), findsOneWidget);
   });
 
@@ -284,6 +284,23 @@ void main() {
     await tester.enterText(find.byKey(const ValueKey('fill_blank_input')), 'on');
     await tester.tap(find.byKey(const ValueKey('fill_blank_check')));
     await tester.pumpAndSettle();
-    expect(find.text('Correct! Great job!'), findsOneWidget);
+    expect(find.text('Correct answer!'), findsOneWidget);
+    expect(find.text('CORRECT'), findsOneWidget);
+  });
+
+  testWidgets('Instant feedback shows incorrect diff when wrong answer picked', (tester) async {
+    final controller = PrepwiseController();
+    await tester.pumpWidget(PrepwiseApp(controller: controller));
+    await tester.tap(find.text('Practice').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Mixed Challenge'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('in'));
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(ListView).last, const Offset(0, -300));
+    await tester.pumpAndSettle();
+    expect(find.text('INCORRECT'), findsOneWidget);
+    expect(find.text('You: in'), findsOneWidget);
+    expect(find.text('Right: on'), findsOneWidget);
   });
 }
