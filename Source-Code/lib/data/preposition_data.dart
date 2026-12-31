@@ -292,6 +292,34 @@ abstract final class PrepositionData {
       commonMistake: 'She spoke on her new project idea all day.',
       correctUsage: 'She spoke about her new project idea all day.',
     ),
+    PrepositionLesson(
+      id: 'dir_from',
+      word: 'from',
+      category: PrepositionCategory.direction,
+      summary: 'Shows the starting point, origin, or sender',
+      rule: 'Use "from" to tell where someone or something starts, originates, or comes from.',
+      tip: 'Pair "from" (start) with "to" (end) to describe a journey or range.',
+      examples: [
+        PrepositionExample(sentence: 'This message is from my teacher.', highlight: 'from', note: 'Sender'),
+        PrepositionExample(sentence: 'The bus runs from Salem to Erode.', highlight: 'from', note: 'Starting point'),
+      ],
+      commonMistake: 'She is coming of Madurai.',
+      correctUsage: 'She is coming from Madurai.',
+    ),
+    PrepositionLesson(
+      id: 'cause_of',
+      word: 'of',
+      category: PrepositionCategory.cause,
+      summary: 'Connects belonging, parts, or amounts to a whole',
+      rule: 'Use "of" to show possession, relationship, material, or a piece of something larger.',
+      tip: 'If you can phrase it as "part ___ whole", try "of" (a cup of tea, top of the page).',
+      examples: [
+        PrepositionExample(sentence: 'Read the first page of the book.', highlight: 'of', note: 'Part of a whole'),
+        PrepositionExample(sentence: 'She drank a glass of water.', highlight: 'of', note: 'Amount'),
+      ],
+      commonMistake: 'The color from the sky is blue.',
+      correctUsage: 'The color of the sky is blue.',
+    ),
   ];
 
   static const List<PracticeQuestion> questions = [

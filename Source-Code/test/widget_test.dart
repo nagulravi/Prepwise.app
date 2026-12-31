@@ -146,7 +146,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Learning Dashboard'), findsOneWidget);
-    expect(find.text('20'), findsOneWidget);
+    expect(find.text('22'), findsOneWidget);
     expect(find.text('16'), findsOneWidget);
     expect(find.text('Place'), findsOneWidget);
 
@@ -161,5 +161,23 @@ void main() {
     await tester.tap(find.widgetWithText(ChoiceChip, 'Mastered'));
     await tester.pumpAndSettle();
     expect(find.text('No categories in this filter'), findsOneWidget);
+  });
+
+  testWidgets('Basic Prepositions section shows simple explanation and quick cards', (tester) async {
+    final controller = PrepwiseController();
+    await tester.pumpWidget(PrepwiseApp(controller: controller));
+
+    await tester.tap(find.text('Learn').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Basic Prepositions Made Simple'), findsOneWidget);
+    expect(find.text('What is a preposition?'), findsOneWidget);
+    expect(find.text('Exact point / clock time'), findsOneWidget);
+    expect(find.text('Inside something or in a month/year'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Inside something or in a month/year'));
+    await tester.tap(find.text('Inside something or in a month/year'));
+    await tester.pumpAndSettle();
+    expect(find.text('Core Rule'), findsOneWidget);
   });
 }

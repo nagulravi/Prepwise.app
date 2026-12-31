@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/preposition_data.dart';
 import '../models/preposition_models.dart';
 import '../providers/prepwise_controller.dart';
+import '../widgets/basic_prepositions_section.dart';
 import '../widgets/lesson_detail_sheet.dart';
 import '../widgets/lesson_tile.dart';
 
@@ -57,6 +58,8 @@ class _LearnScreenState extends State<LearnScreen> {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final normalized = _query.trim().toLowerCase();
+
+    final showBasics = _selectedCategory == null && !_bookmarksOnly && normalized.isEmpty;
 
     final filtered = PrepositionData.lessons.where((lesson) {
       if (_selectedCategory != null && lesson.category != _selectedCategory) {
@@ -186,9 +189,24 @@ class _LearnScreenState extends State<LearnScreen> {
                   )
                 : ListView.builder(
                     padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
-                    itemCount: filtered.length,
+                    itemCount: filtered.length + (showBasics ? 1 : 0),
                     itemBuilder: (context, index) {
-                      final lesson = filtered[index];
+                      if (showBasics && index == 0) {
+                        return BasicPrepositionsSection(
+                          onSelectLessonId: (lessonId) {
+                            final lesson = PrepositionData.lessons.firstWhere(
+                              (item) => item.id == lessonId,
+                              orElse: () => PrepositionData.lessons.first,
+                            );
+                            showLessonDetailSheet(
+                              context: context,
+                              lesson: lesson,
+                              controller: widget.controller,
+                            );
+                          },
+                        );
+                      }
+                      final lesson = filtered[showBasics ? index - 1 : index];
                       return LessonTile(
                         lesson: lesson,
                         isCompleted: widget.controller.isLessonCompleted(lesson.id),

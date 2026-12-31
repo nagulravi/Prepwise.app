@@ -2,8 +2,8 @@
 
 > **Platform:** Android & Web (Flutter)  
 > **Package ID:** `com.example.prepwise`  
-> **Version:** `v1.0.0` (Prompt 4 Milestone)  
-> **Status:** In Progress — Categories Dashboard, Auth, Home & Core Flows built
+> **Version:** `v1.0.0` (Prompt 5 Milestone)  
+> **Status:** In Progress — Basic Prepositions section, Dashboard, Auth & Home built
 
 ---
 
@@ -37,7 +37,8 @@
 - **Learning Categories Dashboard:** Dedicated `DashboardScreen` tab displaying all 4 preposition categories (**Place**, **Time**, **Direction**, **Cause & Agent**) with summary KPIs, status filters (*All*, *In Progress*, *Not Started*, *Mastered*), word previews, mastery bars, and direct **Study** / **Practice** launchers.
 - **User Registration & Login (Offline Demo Auth):** Full Material 3 `AuthScreen` with Login/Register switcher, real-time field validation (full name, email format, password length/complexity & strength bar, confirm password match, duplicate email check), show/hide password toggles, inline error feedback, local salted digest storage via `shared_preferences`, personalized greeting by first name, and Sign Out in the Navigation Drawer. *(Note: local offline demo accounts only — no cloud backend.)*
 - **Navigation Menu & Drawer:** Responsive Material 3 bottom `NavigationBar` paired with a slide-out `NavigationDrawer` containing app branding, mastered lessons count, destinations, Dark Mode toggle, and Account controls.
-- **Learn Guide:** 20 curated offline lessons across **Place**, **Time**, **Direction**, and **Cause & Agent**, with live search, category filter chips, saved/bookmark filter, and rich bottom-sheet detail views showing rules, memory tips, examples, and *Incorrect vs. Correct* comparisons.
+- **Basic Prepositions Made Simple:** Collapsible quick-start section in **Learn Guide** with a plain-English definition (*"What is a preposition?"*), visual **AT / ON / IN** cheat pills, and swipeable starter cards (`in`, `on`, `at`, `to`, `from`, `of`, `with`, `for`) linked directly to full lesson sheets.
+- **Learn Guide:** 22 curated offline lessons across **Place**, **Time**, **Direction**, and **Cause & Agent**, with live search, category filter chips, saved/bookmark filter, and rich bottom-sheet detail views showing rules, memory tips, examples, and *Incorrect vs. Correct* comparisons.
 - **Practice Studio:** 16 fill-in-the-blank quiz questions runnable as a **Mixed Challenge** or by category, featuring real-time green/red feedback, grammar explanations, score tracking, and missed-question review.
 - **Progress Tracker:** Overall mastery ring, per-category progress bars, quick-access bookmarked lesson chips, recent quiz session history, and local progress reset confirmation.
 
@@ -108,5 +109,6 @@ flutter run
 | Prompt 2 | Home Page & Navigation Menu | Redesigned Home with Prepwise branding, time-of-day welcome message, mastery hero banner, Quick Menu tiles, Saved deep link, and Material 3 slide-out `NavigationDrawer`. |
 | Prompt 3 | Registration & Login | Added offline demo `AuthScreen` with Login/Register modes, full form validation, password strength meter, visibility toggles, local salted digest storage, personalized greeting, and drawer Sign Out. |
 | Prompt 4 | Categories Dashboard | Added dedicated `DashboardScreen` showing all preposition learning categories with status filters, preview word pills, mastery bars, quiz counts, and direct Study/Practice launch actions. |
+| Prompt 5 | Basic Prepositions Section | Added collapsible `BasicPrepositionsSection` in Learn with plain-English explanation, AT/ON/IN cheat pills, 8 starter flashcards, and expanded dataset with `from` and `of` (22 lessons total). |
 
 Full commit-by-commit progression history is recorded in [CHANGELOG.md](CHANGELOG.md).
