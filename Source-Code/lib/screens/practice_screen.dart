@@ -1,0 +1,515 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../data/preposition_data.dart';
+import '../models/preposition_models.dart';
+import '../providers/prepwise_controller.dart';
+import '../theme/app_theme.dart';
+
+class PracticeScreen extends StatefulWidget {
+  const PracticeScreen({
+    super.key,
+    required this.controller,
+  });
+
+  final PrepwiseController controller;
+
+  @override
+  State<PracticeScreen> createState() => _PracticeScreenState();
+}
+
+class _PracticeScreenState extends State<PracticeScreen> {
+  PrepositionCategory? _selectedCategory;
+  bool _quizActive = false;
+  bool _quizFinished = false;
+  List<PracticeQuestion> _questions = const [];
+  int _currentIndex = 0;
+  String? _selectedAnswer;
+  int _score = 0;
+  final List<PracticeQuestion> _missedQuestions = [];
+
+  void _startQuiz(PrepositionCategory? category) {
+    final pool = PrepositionData.questionsForCategory(category).toList();
+    setState(() {
+      _selectedCategory = category;
+      _questions = pool;
+      _currentIndex = 0;
+      _selectedAnswer = null;
+      _score = 0;
+      _missedQuestions.clear();
+      _quizActive = true;
+      _quizFinished = false;
+    });
+  }
+
+  void _selectOption(String option) {
+    if (_selectedAnswer != null) return;
+    final question = _questions[_currentIndex];
+    final isCorrect = option == question.correctAnswer;
+    setState(() {
+      _selectedAnswer = option;
+      if (isCorrect) {
+        _score++;
+      } else {
+        _missedQuestions.add(question);
+      }
+    });
+  }
+
+  Future<void> _nextQuestion() async {
+    if (_currentIndex + 1 < _questions.length) {
+      setState(() {
+        _currentIndex++;
+        _selectedAnswer = null;
+      });
+      return;
+    }
+    final label = _selectedCategory?.label ?? 'Mixed Practice';
+    await widget.controller.recordQuizSession(
+      categoryLabel: label,
+      score: _score,
+      total: _questions.length,
+    );
+    if (!mounted) return;
+    setState(() {
+      _quizFinished = true;
+    });
+  }
+
+  void _exitToHub() {
+    setState(() {
+      _quizActive = false;
+      _quizFinished = false;
+      _selectedAnswer = null;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_quizFinished) {
+      return _buildSummary(context);
+    }
+    if (_quizActive && _questions.isNotEmpty) {
+      return _buildQuiz(context);
+    }
+    return _buildHub(context);
+  }
+
+  Widget _buildHub(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
+        children: [
+          Text(
+            'Practice Studio',
+            style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            'Choose a focused drill or test yourself across all topics.',
+            style: theme.textTheme.bodyMedium?.copyWith(color: colors.onSurfaceVariant),
+          ),
+          const SizedBox(height: 20),
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: () => _startQuiz(null),
+              child: Container(
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [colors.primary, const Color(0xFF6366F1)],
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.18),
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: const Icon(Icons.shuffle_rounded, color: Colors.white, size: 28),
+                    ),
+                    const SizedBox(width: 16),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'Mixed Challenge',
+                            style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            '${PrepositionData.questions.length} questions across place, time, direction & cause',
+                            style: TextStyle(color: Colors.white.withValues(alpha: 0.88), fontSize: 13),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const Icon(Icons.arrow_forward_rounded, color: Colors.white),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 22),
+          Text(
+            'Practice by Category',
+            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 12),
+          ...PrepositionCategory.values.map((category) {
+            final count = PrepositionData.questionsForCategory(category).length;
+            return Card(
+              clipBehavior: Clip.antiAlias,
+              margin: const EdgeInsets.only(bottom: 12),
+              child: InkWell(
+                onTap: () => _startQuiz(category),
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: category.color.withValues(alpha: 0.14),
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: Icon(category.icon, color: category.color, size: 24),
+                      ),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              category.label,
+                              style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+                            ),
+                            Text(
+                              '$count fill-in-the-blank questions',
+                              style: theme.textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+                            ),
+                          ],
+                        ),
+                      ),
+                      FilledButton.tonal(
+                        onPressed: () => _startQuiz(category),
+                        child: const Text('Start'),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          }),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildQuiz(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final question = _questions[_currentIndex];
+    final answered = _selectedAnswer != null;
+    final isCorrect = _selectedAnswer == question.correctAnswer;
+    final progress = (_currentIndex + 1) / _questions.length;
+
+    return SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
+        children: [
+          Row(
+            children: [
+              IconButton.filledTonal(
+                tooltip: 'Back to practice hub',
+                onPressed: _exitToHub,
+                icon: const Icon(Icons.close_rounded),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(99),
+                  child: LinearProgressIndicator(
+                    value: progress,
+                    minHeight: 8,
+                    backgroundColor: colors.primaryContainer.withValues(alpha: 0.5),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Text(
+                '${_currentIndex + 1}/${_questions.length}',
+                style: theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w800),
+              ),
+            ],
+          ),
+          const SizedBox(height: 22),
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                decoration: BoxDecoration(
+                  color: question.category.color.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Text(
+                  question.category.label,
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: question.category.color,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                decoration: BoxDecoration(
+                  color: colors.surfaceContainerHighest,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Text(
+                  question.difficulty,
+                  style: theme.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600),
+                ),
+              ),
+              const Spacer(),
+              Text(
+                'Score: $_score',
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color: colors.primary,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(22),
+              child: RichText(
+                text: TextSpan(
+                  style: theme.textTheme.headlineSmall?.copyWith(
+                    height: 1.45,
+                    fontWeight: FontWeight.w700,
+                  ),
+                  children: [
+                    TextSpan(text: '${question.sentenceBefore} '),
+                    TextSpan(
+                      text: answered ? ' ${question.correctAnswer} ' : '  ______  ',
+                      style: TextStyle(
+                        color: answered ? AppTheme.successGreen : colors.primary,
+                        backgroundColor: answered
+                            ? AppTheme.successGreen.withValues(alpha: 0.14)
+                            : colors.primaryContainer.withValues(alpha: 0.7),
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    TextSpan(text: ' ${question.sentenceAfter}'),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 20),
+          ...question.options.map((option) {
+            final isSelected = _selectedAnswer == option;
+            final isAnswer = option == question.correctAnswer;
+            Color? borderColor;
+            Color? fillColor;
+            IconData? trailingIcon;
+            Color? iconColor;
+
+            if (answered) {
+              if (isAnswer) {
+                borderColor = AppTheme.successGreen;
+                fillColor = AppTheme.successGreen.withValues(alpha: 0.12);
+                trailingIcon = Icons.check_circle_rounded;
+                iconColor = AppTheme.successGreen;
+              } else if (isSelected && !isAnswer) {
+                borderColor = AppTheme.accentRose;
+                fillColor = AppTheme.accentRose.withValues(alpha: 0.12);
+                trailingIcon = Icons.cancel_rounded;
+                iconColor = AppTheme.accentRose;
+              }
+            }
+
+            return Container(
+              margin: const EdgeInsets.only(bottom: 12),
+              child: Material(
+                color: fillColor ?? theme.cardTheme.color ?? colors.surface,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                  side: BorderSide(
+                    color: borderColor ?? colors.outlineVariant.withValues(alpha: 0.55),
+                    width: borderColor != null ? 1.8 : 1.0,
+                  ),
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  onTap: answered ? null : () => _selectOption(option),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            option,
+                            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+                          ),
+                        ),
+                        if (trailingIcon != null) Icon(trailingIcon, color: iconColor),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            );
+          }),
+          if (answered) ...[
+            const SizedBox(height: 6),
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: (isCorrect ? AppTheme.successGreen : AppTheme.accentAmber).withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Icon(
+                        isCorrect ? Icons.celebration_rounded : Icons.lightbulb_rounded,
+                        color: isCorrect ? AppTheme.successGreen : AppTheme.accentAmber,
+                        size: 20,
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        isCorrect ? 'Spot on!' : 'Good try — here is why:',
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          color: isCorrect ? AppTheme.successGreen : AppTheme.accentAmber,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Text(question.explanation, style: theme.textTheme.bodyMedium),
+                ],
+              ),
+            ),
+            const SizedBox(height: 16),
+            FilledButton.icon(
+              onPressed: _nextQuestion,
+              icon: Icon(_currentIndex + 1 < _questions.length ? Icons.arrow_forward_rounded : Icons.flag_rounded),
+              label: Text(_currentIndex + 1 < _questions.length ? 'Next Question' : 'See Results'),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSummary(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final total = _questions.length;
+    final pct = total == 0 ? 0 : ((_score / total) * 100).round();
+
+    return SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 24, 20, 28),
+        children: [
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: (pct >= 75 ? AppTheme.successGreen : colors.primary).withValues(alpha: 0.14),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      pct >= 75 ? Icons.emoji_events_rounded : Icons.auto_awesome_rounded,
+                      size: 44,
+                      color: pct >= 75 ? AppTheme.successGreen : colors.primary,
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  Text(
+                    pct >= 80
+                        ? 'Outstanding work!'
+                        : pct >= 50
+                            ? 'Solid progress!'
+                            : 'Keep practicing!',
+                    style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    'You scored $_score out of $total ($pct%)',
+                    style: theme.textTheme.titleMedium?.copyWith(color: colors.onSurfaceVariant),
+                  ),
+                  const SizedBox(height: 18),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: OutlinedButton.icon(
+                          onPressed: _exitToHub,
+                          icon: const Icon(Icons.grid_view_rounded),
+                          label: const Text('All Quizzes'),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: FilledButton.icon(
+                          onPressed: () => _startQuiz(_selectedCategory),
+                          icon: const Icon(Icons.replay_rounded),
+                          label: const Text('Retry'),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+          if (_missedQuestions.isNotEmpty) ...[
+            const SizedBox(height: 22),
+            Text(
+              'Review Missed Questions',
+              style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+            ),
+            const SizedBox(height: 10),
+            ..._missedQuestions.map(
+              (q) => Card(
+                margin: const EdgeInsets.only(bottom: 10),
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(q.fullSentence, style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w700)),
+                      const SizedBox(height: 6),
+                      Text(
+                        q.explanation,
+                        style: theme.textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
