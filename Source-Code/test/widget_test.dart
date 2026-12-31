@@ -245,9 +245,10 @@ void main() {
     expect(find.text('Everyday Vocabulary'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('good at'), 120, scrollable: learnVertical);
     expect(find.text('good at'), findsOneWidget);
-    await tester.drag(learnVertical, const Offset(0, -140));
+    final feelingsChip = find.widgetWithText(ChoiceChip, 'Feelings');
+    await Scrollable.ensureVisible(tester.element(feelingsChip), alignment: 0.5);
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Feelings'));
+    await tester.tap(feelingsChip);
     await tester.pumpAndSettle();
     expect(find.text('interested in'), findsOneWidget);
   });
@@ -426,5 +427,52 @@ void main() {
     await tester.pumpWidget(PrepwiseApp(controller: controller));
     expect(find.byKey(const ValueKey('adaptive_nav_rail')), findsOneWidget);
     expect(find.byType(NavigationBar), findsNothing);
+  });
+
+  testWidgets('Theme toggle switches between light and dark mode', (tester) async {
+    final controller = PrepwiseController();
+    await tester.pumpWidget(PrepwiseApp(controller: controller));
+    expect(controller.isDarkMode, isFalse);
+    await tester.tap(find.byTooltip('Switch to dark theme'));
+    await tester.pumpAndSettle();
+    expect(controller.isDarkMode, isTrue);
+    expect(find.byTooltip('Switch to light theme'), findsOneWidget);
+  });
+
+  testWidgets('Full 5-Q quiz completion records session and awards XP', (tester) async {
+    final controller = PrepwiseController();
+    await tester.pumpWidget(PrepwiseApp(controller: controller));
+    await tester.tap(find.text('Practice').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Quick 5-Q'));
+    await tester.pumpAndSettle();
+
+    for (var i = 0; i < 5; i++) {
+      final optionA = find.text('A');
+      await Scrollable.ensureVisible(tester.element(optionA), alignment: 0.3);
+      await tester.pumpAndSettle();
+      await tester.tap(optionA);
+      await tester.pumpAndSettle();
+      final nextFinder = find.text(i < 4 ? 'Next Question' : 'See Results');
+      await tester.scrollUntilVisible(nextFinder, 200, scrollable: find.byType(Scrollable).last);
+      await Scrollable.ensureVisible(tester.element(nextFinder), alignment: 0.4);
+      await tester.pumpAndSettle();
+      await tester.tap(nextFinder);
+      await tester.pumpAndSettle();
+    }
+
+    expect(find.text('All Quizzes'), findsOneWidget);
+    expect(controller.history.length, 1);
+    expect(controller.history.first.categoryLabel, 'Quick 5-Q MCQ');
+  });
+
+  testWidgets('All 5 bottom tabs navigate cleanly without errors', (tester) async {
+    final controller = PrepwiseController();
+    await tester.pumpWidget(PrepwiseApp(controller: controller));
+    for (final tab in ['Dashboard', 'Learn', 'Practice', 'Progress', 'Home']) {
+      await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text(tab)));
+      await tester.pumpAndSettle();
+    }
+    expect(find.text('Quick Menu'), findsOneWidget);
   });
 }

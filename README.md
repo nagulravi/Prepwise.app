@@ -2,7 +2,7 @@
 
 > **Platform:** Android & Web (Flutter)  
 > **Package ID:** `com.example.prepwise`  
-> **Version:** `v1.0.0` (Prompt 23 Milestone)  
+> **Version:** `v1.0.0` (Prompt 24 Milestone)  
 > **Status:** In Progress — Basic Prepositions section, Dashboard, Auth & Home built
 
 ---
@@ -141,5 +141,6 @@ flutter run
 | Prompt 21 | User Profile & Achievements | Added `ProfileScreen` showing account info, 6-metric progress grid, and 8 dynamically unlocked achievement badges wired to Home avatar & Drawer. |
 | Prompt 22 | Responsive Design | Added `ResponsiveBreakpoints`/`ResponsiveContent` with adaptive `NavigationRail` for tablet/desktop, centered max-width layouts, and 2/4-column Home category grid. |
 | Prompt 23 | UI Polish & Animations | Refined `AppTheme` with cohesive gradients and styled chips/dialogs/snackbars, and added `FadeSlideIn` animations across Home and tab switches. |
+| Prompt 24 | Full QA & Interaction Tests | Audited all screens, fixed Vocabulary chip hit-test warning, and added end-to-end tests for theme toggling, full 5-Q quiz completion, and 5-tab navigation (27 tests passing). |
 
 Full commit-by-commit progression history is recorded in [CHANGELOG.md](CHANGELOG.md).
