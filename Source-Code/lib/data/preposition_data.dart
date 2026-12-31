@@ -632,12 +632,32 @@ abstract final class PrepositionData {
     ),
   ];
 
+  static final Map<PrepositionCategory, List<PrepositionLesson>> _lessonsByCategory = {
+    for (final category in PrepositionCategory.values)
+      category: List<PrepositionLesson>.unmodifiable(
+        lessons.where((lesson) => lesson.category == category),
+      ),
+  };
+
+  static final Map<PrepositionCategory, List<PracticeQuestion>> _questionsByCategory = {
+    for (final category in PrepositionCategory.values)
+      category: List<PracticeQuestion>.unmodifiable(
+        questions.where((q) => q.category == category),
+      ),
+  };
+
+  static final Map<String, PrepositionLesson> _lessonsById = {
+    for (final lesson in lessons) lesson.id: lesson,
+  };
+
+  static PrepositionLesson? lessonById(String id) => _lessonsById[id];
+
   static List<PrepositionLesson> lessonsForCategory(PrepositionCategory category) {
-    return lessons.where((lesson) => lesson.category == category).toList(growable: false);
+    return _lessonsByCategory[category] ?? const <PrepositionLesson>[];
   }
 
   static List<PracticeQuestion> questionsForCategory(PrepositionCategory? category) {
     if (category == null) return questions;
-    return questions.where((q) => q.category == category).toList(growable: false);
+    return _questionsByCategory[category] ?? const <PracticeQuestion>[];
   }
 }

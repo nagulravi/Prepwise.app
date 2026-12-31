@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:prepwise/app.dart';
+import 'package:prepwise/data/preposition_data.dart';
+import 'package:prepwise/models/preposition_models.dart';
 import 'package:prepwise/providers/prepwise_controller.dart';
 import 'package:prepwise/screens/learn_screen.dart';
 import 'package:prepwise/utils/score_system.dart';
@@ -474,5 +476,23 @@ void main() {
       await tester.pumpAndSettle();
     }
     expect(find.text('Quick Menu'), findsOneWidget);
+  });
+
+  test('PrepositionData caches category and id lookups consistently', () {
+    expect(PrepositionData.lessonById('place_in')?.word, 'in');
+    expect(
+      identical(
+        PrepositionData.lessonsForCategory(PrepositionCategory.place),
+        PrepositionData.lessonsForCategory(PrepositionCategory.place),
+      ),
+      isTrue,
+    );
+    expect(
+      identical(
+        PrepositionData.questionsForCategory(PrepositionCategory.time),
+        PrepositionData.questionsForCategory(PrepositionCategory.time),
+      ),
+      isTrue,
+    );
   });
 }
