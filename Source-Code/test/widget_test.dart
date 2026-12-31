@@ -150,6 +150,10 @@ void main() {
     expect(find.text('Learning Dashboard'), findsOneWidget);
     expect(find.text('28'), findsOneWidget);
     expect(find.text('22'), findsOneWidget);
+    expect(find.text('Beginner'), findsOneWidget);
+    expect(find.text('Intermediate'), findsOneWidget);
+    expect(find.text('Advanced'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Place'), 250, scrollable: find.byType(Scrollable).first);
     expect(find.text('Place'), findsOneWidget);
 
     await tester.scrollUntilVisible(find.text('Time'), 250, scrollable: find.byType(Scrollable).first);
@@ -160,6 +164,7 @@ void main() {
 
     await tester.drag(find.byType(ListView).first, const Offset(0, 1200));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.widgetWithText(ChoiceChip, 'Mastered'), 200, scrollable: find.byType(Scrollable).first);
     await tester.tap(find.widgetWithText(ChoiceChip, 'Mastered'));
     await tester.pumpAndSettle();
     expect(find.text('No categories in this filter'), findsOneWidget);

@@ -13,11 +13,13 @@ class PracticeScreen extends StatefulWidget {
     super.key,
     required this.controller,
     this.launchCategory,
+    this.launchDifficulty,
     this.launchToken = 0,
   });
 
   final PrepwiseController controller;
   final PrepositionCategory? launchCategory;
+  final String? launchDifficulty;
   final int launchToken;
 
   @override
@@ -38,9 +40,26 @@ class _PracticeScreenState extends State<PracticeScreen> {
   @override
   void didUpdateWidget(covariant PracticeScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.launchToken != oldWidget.launchToken && widget.launchCategory != null) {
-      _startQuiz(widget.launchCategory);
+    if (widget.launchToken != oldWidget.launchToken) {
+      if (widget.launchCategory != null) {
+        _startQuiz(widget.launchCategory);
+      } else if (widget.launchDifficulty != null) {
+        _startDifficultyQuiz(widget.launchDifficulty!);
+      }
     }
+  }
+
+  void _startDifficultyQuiz(String difficulty) {
+    final matched = PrepositionData.questions
+        .where((q) => q.difficulty == difficulty)
+        .toList();
+    final pool = matched.isNotEmpty ? matched : PrepositionData.questions.toList();
+    final levelName = difficulty == 'Easy'
+        ? 'Beginner Level'
+        : difficulty == 'Medium'
+            ? 'Intermediate Level'
+            : 'Advanced Level';
+    _startCustomQuiz(label: levelName, pool: pool);
   }
 
   void _startCustomQuiz({required String label, required List<PracticeQuestion> pool, PrepositionCategory? category}) {

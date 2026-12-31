@@ -4,6 +4,7 @@ import '../data/preposition_data.dart';
 import '../models/preposition_models.dart';
 import '../providers/prepwise_controller.dart';
 import '../theme/app_theme.dart';
+import '../widgets/learning_levels_section.dart';
 
 enum _CategoryFilter { all, inProgress, notStarted, mastered }
 
@@ -13,11 +14,13 @@ class DashboardScreen extends StatefulWidget {
     required this.controller,
     required this.onStudyCategory,
     required this.onPracticeCategory,
+    this.onStartDifficulty,
   });
 
   final PrepwiseController controller;
   final ValueChanged<PrepositionCategory> onStudyCategory;
   final ValueChanged<PrepositionCategory> onPracticeCategory;
+  final ValueChanged<String>? onStartDifficulty;
 
   @override
   State<DashboardScreen> createState() => _DashboardScreenState();
@@ -117,6 +120,17 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ),
           ),
           const SizedBox(height: 16),
+          LearningLevelsSection(
+            controller: controller,
+            onStartDifficulty: (difficulty) {
+              if (widget.onStartDifficulty != null) {
+                widget.onStartDifficulty!(difficulty);
+              } else {
+                widget.onPracticeCategory(PrepositionCategory.place);
+              }
+            },
+          ),
+          const SizedBox(height: 12),
 
           // Status filters
           SizedBox(

@@ -28,6 +28,7 @@ class _PrepwiseAppState extends State<PrepwiseApp> {
   PrepositionCategory? _learnCategory;
   bool _openSavedFilter = false;
   PrepositionCategory? _practiceLaunchCategory;
+  String? _practiceLaunchDifficulty;
   int _practiceLaunchToken = 0;
 
   @override
@@ -67,6 +68,16 @@ class _PrepwiseAppState extends State<PrepwiseApp> {
   void _practiceCategory(PrepositionCategory category) {
     setState(() {
       _practiceLaunchCategory = category;
+      _practiceLaunchDifficulty = null;
+      _practiceLaunchToken++;
+      _selectedIndex = 3;
+    });
+  }
+
+  void _practiceDifficulty(String difficulty) {
+    setState(() {
+      _practiceLaunchCategory = null;
+      _practiceLaunchDifficulty = difficulty;
       _practiceLaunchToken++;
       _selectedIndex = 3;
     });
@@ -104,6 +115,7 @@ class _PrepwiseAppState extends State<PrepwiseApp> {
             controller: _controller,
             onStudyCategory: _openCategory,
             onPracticeCategory: _practiceCategory,
+            onStartDifficulty: _practiceDifficulty,
           ),
           LearnScreen(
             controller: _controller,
@@ -113,6 +125,7 @@ class _PrepwiseAppState extends State<PrepwiseApp> {
           PracticeScreen(
             controller: _controller,
             launchCategory: _practiceLaunchCategory,
+            launchDifficulty: _practiceLaunchDifficulty,
             launchToken: _practiceLaunchToken,
           ),
           ProgressScreen(controller: _controller),
