@@ -2,7 +2,7 @@
 
 > **Platform:** Android & Web (Flutter)  
 > **Package ID:** `com.example.prepwise`  
-> **Version:** `v1.0.0` (Prompt 18 Milestone)  
+> **Version:** `v1.0.0` (Prompt 19 Milestone)  
 > **Status:** In Progress — Basic Prepositions section, Dashboard, Auth & Home built
 
 ---
@@ -41,6 +41,7 @@
 - **Everyday Vocabulary:** Collapsible `VocabularySection` in **Learn Guide** featuring 10 useful everyday word + preposition pairs (*good at, interested in, proud of, afraid of, depend on, listen to, wait for, apply for, belong to, similar to*) with group filters (*Skills*, *Feelings*, *Actions*, *Daily Use*), plain meanings, and example sentences.
 - **Basic Prepositions Made Simple:** Collapsible quick-start section in **Learn Guide** with a plain-English definition (*"What is a preposition?"*), visual **AT / ON / IN** cheat pills, and swipeable starter cards (`in`, `on`, `at`, `to`, `from`, `of`, `with`, `for`) linked directly to full lesson sheets.
 - **Learn Guide:** 28 curated offline lessons across **Place** (*in, on, at, between, among, under, behind, beside*), **Time** (*at, on, in, since, for, until, before, after*), **Direction** (*to, into, through, across, from, toward, out of*), and **Cause & Agent**, with live search, category filter chips, saved/bookmark filter, and rich bottom-sheet detail views showing rules, memory tips, examples, and *Incorrect vs. Correct* comparisons.
+- **Saved Lessons / Bookmarks:** Dedicated `BookmarksScreen` for saving and revising difficult preposition lessons with category filters, bookmark toggle snackbar confirmations, individual remove, and clear-all dialog (accessible from Home Quick Menu & Navigation Drawer).
 - **Motivational Leaderboard:** Offline demo `LeaderboardScreen` accessible from Progress and the Navigation Drawer, ranking the learner's live XP against sample peer benchmarks with rank badges (`#1`–`#6`).
 - **Daily Preposition Challenge:** Deterministic `DailyChallengeCard` on Home serving 5 fresh daily practice questions, persisted completion badge (`DONE`), replay option, and automatic history/XP tracking.
 - **Learning Levels (Beginner / Intermediate / Advanced):** Structured `LearningLevelsSection` on Dashboard grouping lessons into 3 mastery tiers with live progress bars and direct difficulty-filtered quiz launchers.
@@ -131,5 +132,6 @@ flutter run
 | Prompt 16 | Daily Practice Challenge | Added `DailyChallengeCard` on Home with deterministic 5-question daily mix, completion tracking in `shared_preferences`, and direct Practice launch. |
 | Prompt 17 | Progress Tracking Page | Enhanced `ProgressScreen` with Completed Lessons review chips and a Quiz Scores Summary strip (Quizzes, Answered, Correct, Best pts). |
 | Prompt 18 | Motivational Leaderboard | Added offline demo `LeaderboardScreen` ranking live user XP against sample peer benchmarks, linked from Progress and Drawer. |
+| Prompt 19 | Bookmarks & Saved Lessons | Added dedicated `BookmarksScreen` with category filters, `clearBookmarks()`, snackbar feedback on save/remove, and Home/Drawer navigation. |
 
 Full commit-by-commit progression history is recorded in [CHANGELOG.md](CHANGELOG.md).

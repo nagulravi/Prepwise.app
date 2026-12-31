@@ -236,7 +236,22 @@ class _LearnScreenState extends State<LearnScreen> {
                           lesson: lesson,
                           controller: widget.controller,
                         ),
-                        onBookmarkTap: () => widget.controller.toggleBookmark(lesson.id),
+                        onBookmarkTap: () async {
+                          final wasSaved = widget.controller.isLessonBookmarked(lesson.id);
+                          await widget.controller.toggleBookmark(lesson.id);
+                          if (!context.mounted) return;
+                          ScaffoldMessenger.of(context)
+                            ..hideCurrentSnackBar()
+                            ..showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  wasSaved
+                                      ? 'Removed "${lesson.word}" from Saved Lessons'
+                                      : 'Saved "${lesson.word}" to bookmarks',
+                                ),
+                              ),
+                            );
+                        },
                       );
                     },
                   ),

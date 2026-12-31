@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'models/preposition_models.dart';
 import 'providers/prepwise_controller.dart';
 import 'screens/auth_screen.dart';
+import 'screens/bookmarks_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/leaderboard_screen.dart';
@@ -116,6 +117,14 @@ class _PrepwiseAppState extends State<PrepwiseApp> {
     );
   }
 
+  void _openBookmarks() {
+    _navigatorKey.currentState?.push(
+      MaterialPageRoute<void>(
+        builder: (_) => BookmarksScreen(controller: _controller),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -129,7 +138,7 @@ class _PrepwiseAppState extends State<PrepwiseApp> {
             onBrowseLessons: () => _selectTab(2),
             onOpenDashboard: () => _selectTab(1),
             onOpenProgress: () => _selectTab(4),
-            onOpenSaved: () => _selectTab(2, savedOnly: true),
+            onOpenSaved: _openBookmarks,
             onOpenCategory: _openCategory,
             onOpenMenu: () => _scaffoldKey.currentState?.openDrawer(),
             onOpenAuth: () => _openAuth(mode: AuthMode.login),
@@ -179,6 +188,10 @@ class _PrepwiseAppState extends State<PrepwiseApp> {
                 _scaffoldKey.currentState?.closeDrawer();
                 _openLeaderboard();
               },
+              onOpenBookmarks: () {
+                _scaffoldKey.currentState?.closeDrawer();
+                _openBookmarks();
+              },
             ),
             body: IndexedStack(index: _selectedIndex, children: screens),
             bottomNavigationBar: NavigationBar(
@@ -226,6 +239,7 @@ class _PrepwiseDrawer extends StatelessWidget {
     required this.onDestinationSelected,
     required this.onOpenAuth,
     required this.onOpenLeaderboard,
+    required this.onOpenBookmarks,
   });
 
   final PrepwiseController controller;
@@ -233,6 +247,7 @@ class _PrepwiseDrawer extends StatelessWidget {
   final ValueChanged<int> onDestinationSelected;
   final ValueChanged<AuthMode> onOpenAuth;
   final VoidCallback onOpenLeaderboard;
+  final VoidCallback onOpenBookmarks;
 
   @override
   Widget build(BuildContext context) {
@@ -308,6 +323,15 @@ class _PrepwiseDrawer extends StatelessWidget {
         const Padding(
           padding: EdgeInsets.fromLTRB(28, 10, 28, 4),
           child: Divider(),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: ListTile(
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+            leading: const Icon(Icons.bookmark_outline_rounded),
+            title: Text('Saved Lessons (${controller.bookmarkedCount})'),
+            onTap: onOpenBookmarks,
+          ),
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),

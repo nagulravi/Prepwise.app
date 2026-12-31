@@ -359,4 +359,21 @@ void main() {
     expect(find.text('Top Learners'), findsOneWidget);
     expect(find.textContaining('You (You)'), findsOneWidget);
   });
+
+  testWidgets('Bookmarks screen lists saved lessons and clears them', (tester) async {
+    final controller = PrepwiseController();
+    await controller.toggleBookmark('place_behind');
+    await tester.pumpWidget(PrepwiseApp(controller: controller));
+    await tester.ensureVisible(find.text('Saved').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Saved').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Saved Lessons (1)'), findsOneWidget);
+    expect(find.text('behind'), findsOneWidget);
+    await tester.tap(find.byTooltip('Clear all bookmarks'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Clear All'));
+    await tester.pumpAndSettle();
+    expect(find.text('No saved lessons yet'), findsOneWidget);
+  });
 }

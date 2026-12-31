@@ -178,6 +178,16 @@ class PrepwiseController extends ChangeNotifier {
     } catch (_) {}
   }
 
+  Future<void> clearBookmarks() async {
+    if (_bookmarkedLessonIds.isEmpty) return;
+    _bookmarkedLessonIds.clear();
+    notifyListeners();
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.remove(_bookmarkedKey);
+    } catch (_) {}
+  }
+
   Future<void> recordQuizSession({
     required String categoryLabel,
     required int score,
