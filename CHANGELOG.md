@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5e45d41] - 2026-12-31 15:40:28 IST
+
+- **Progression**: `32612e5` --> `0337cc1` --> `5e45d41`
+- **Old Commit Hash**: `32612e5`
+- **New Commit Hash**: `5e45d41`
+- **Timestamp (IST)**: `2026-12-31 15:40:28 IST`
+- **Commit Message**: `feat(auth): allow any valid email to sign in directly for demo login`
+
+### Progression Summary
+Updated `PrepwiseController.loginUser()` to accept any valid email address directly, automatically creating a local demo profile with a display name derived from the email prefix if not already registered.
+Updated `AuthScreen` password validation in Login mode so password entry is optional for quick demo sign-in.
+Updated `README.md` and login widget test; verified `flutter analyze` (0 issues) and `flutter test` (28/28 passed).
+Started local Android release APK build (`apk/Prepwise-1.0.0.apk`, kept untracked per repository rules).
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/`.
+Per workflow safety rules, keylogger log contents were not read or committed.
+
+---
+
 ## [32612e5] - 2026-12-31 15:38:11 IST
 
 - **Progression**: `eb534c3` --> `87ead63` --> `32612e5`
