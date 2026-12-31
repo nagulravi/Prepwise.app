@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [cd489f3] - 2026-12-31 15:18:31 IST
+
+- **Progression**: `1f0cbae` --> `fce4abb` --> `cd489f3`
+- **Old Commit Hash**: `1f0cbae`
+- **New Commit Hash**: `cd489f3`
+- **Timestamp (IST)**: `2026-12-31 15:18:31 IST`
+- **Commit Message**: `feat(progress): add completed lessons list and quiz scores summary`
+
+### Progression Summary
+Added a **Completed Lessons** section on `ProgressScreen` with quick-review chips opening each learned lesson sheet (plus empty state prompt).
+Added a **Quiz Scores Summary** strip displaying *Quizzes*, *Answered*, *Correct*, and *Best pts* above Recent Quiz History.
+Updated `README.md` and Progress widget test; verified `flutter analyze` (0 issues) and `flutter test` (19/19 passed).
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/`.
+Per workflow safety rules, keylogger log contents were not read or committed.
+
+---
+
 ## [1f0cbae] - 2026-12-31 15:17:07 IST
 
 - **Progression**: `407abdc` --> `5981676` --> `1f0cbae`
