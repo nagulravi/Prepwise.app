@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [80bb473] - 2026-12-31 14:55:57 IST
+
+- **Progression**: `52555b3` --> `1bc2cf0` --> `80bb473`
+- **Old Commit Hash**: `52555b3`
+- **New Commit Hash**: `80bb473`
+- **Timestamp (IST)**: `2026-12-31 14:55:57 IST`
+- **Commit Message**: `feat(vocabulary): add everyday vocabulary section with preposition pairs`
+
+### Progression Summary
+Added a collapsible `VocabularySection` in the Learn Guide with 10 useful everyday word + preposition pairs (*good at, interested in, proud of, afraid of, depend on, listen to, wait for, apply for, belong to, similar to*).
+Included group filter chips (*All, Skills, Feelings, Actions, Daily Use*), plain meanings, and practical example sentences.
+Updated `README.md` and added widget tests verifying rendering and filtering; verified `flutter analyze` (0 issues) and `flutter test` (12/12 passed).
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/`.
+Per workflow safety rules, keylogger log contents were not read or committed.
+
+---
+
 ## [52555b3] - 2026-12-31 14:49:02 IST
 
 - **Progression**: `ed40797` --> `52555b3`
