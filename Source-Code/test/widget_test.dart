@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:prepwise/app.dart';
 import 'package:prepwise/providers/prepwise_controller.dart';
+import 'package:prepwise/screens/learn_screen.dart';
 
 void main() {
   setUp(() {
@@ -218,5 +219,24 @@ void main() {
     await tester.scrollUntilVisible(find.text('out of'), 250, scrollable: find.byType(Scrollable).last);
     expect(find.text('toward'), findsOneWidget);
     expect(find.text('out of'), findsOneWidget);
+  });
+
+  testWidgets('Vocabulary section renders everyday words and filters by group', (tester) async {
+    final controller = PrepwiseController();
+    await tester.pumpWidget(PrepwiseApp(controller: controller));
+    await tester.tap(find.text('Learn').last);
+    await tester.pumpAndSettle();
+    final learnVertical = find.descendant(
+      of: find.byType(LearnScreen),
+      matching: find.byWidgetPredicate((w) => w is Scrollable && w.axisDirection == AxisDirection.down),
+    );
+    await tester.scrollUntilVisible(find.text('Everyday Vocabulary'), 200, scrollable: learnVertical);
+    expect(find.text('Everyday Vocabulary'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('good at'), 120, scrollable: learnVertical);
+    expect(find.text('good at'), findsOneWidget);
+    await tester.ensureVisible(find.widgetWithText(ChoiceChip, 'Feelings'));
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Feelings'));
+    await tester.pumpAndSettle();
+    expect(find.text('interested in'), findsOneWidget);
   });
 }
