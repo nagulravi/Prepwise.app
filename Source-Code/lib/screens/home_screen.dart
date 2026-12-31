@@ -4,6 +4,7 @@ import '../data/preposition_data.dart';
 import '../models/preposition_models.dart';
 import '../providers/prepwise_controller.dart';
 import '../widgets/category_card.dart';
+import '../widgets/daily_challenge_card.dart';
 import '../widgets/lesson_detail_sheet.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -11,6 +12,7 @@ class HomeScreen extends StatelessWidget {
     super.key,
     required this.controller,
     required this.onStartPractice,
+    required this.onStartDailyChallenge,
     required this.onBrowseLessons,
     required this.onOpenDashboard,
     required this.onOpenProgress,
@@ -22,6 +24,7 @@ class HomeScreen extends StatelessWidget {
 
   final PrepwiseController controller;
   final VoidCallback onStartPractice;
+  final VoidCallback onStartDailyChallenge;
   final VoidCallback onBrowseLessons;
   final VoidCallback onOpenDashboard;
   final VoidCallback onOpenProgress;
@@ -327,7 +330,12 @@ class HomeScreen extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 22),
+          const SizedBox(height: 18),
+          DailyChallengeCard(
+            controller: controller,
+            onStartChallenge: onStartDailyChallenge,
+          ),
+          const SizedBox(height: 20),
 
           Row(
             children: [

@@ -2,7 +2,7 @@
 
 > **Platform:** Android & Web (Flutter)  
 > **Package ID:** `com.example.prepwise`  
-> **Version:** `v1.0.0` (Prompt 15 Milestone)  
+> **Version:** `v1.0.0` (Prompt 16 Milestone)  
 > **Status:** In Progress — Basic Prepositions section, Dashboard, Auth & Home built
 
 ---
@@ -41,6 +41,7 @@
 - **Everyday Vocabulary:** Collapsible `VocabularySection` in **Learn Guide** featuring 10 useful everyday word + preposition pairs (*good at, interested in, proud of, afraid of, depend on, listen to, wait for, apply for, belong to, similar to*) with group filters (*Skills*, *Feelings*, *Actions*, *Daily Use*), plain meanings, and example sentences.
 - **Basic Prepositions Made Simple:** Collapsible quick-start section in **Learn Guide** with a plain-English definition (*"What is a preposition?"*), visual **AT / ON / IN** cheat pills, and swipeable starter cards (`in`, `on`, `at`, `to`, `from`, `of`, `with`, `for`) linked directly to full lesson sheets.
 - **Learn Guide:** 28 curated offline lessons across **Place** (*in, on, at, between, among, under, behind, beside*), **Time** (*at, on, in, since, for, until, before, after*), **Direction** (*to, into, through, across, from, toward, out of*), and **Cause & Agent**, with live search, category filter chips, saved/bookmark filter, and rich bottom-sheet detail views showing rules, memory tips, examples, and *Incorrect vs. Correct* comparisons.
+- **Daily Preposition Challenge:** Deterministic `DailyChallengeCard` on Home serving 5 fresh daily practice questions, persisted completion badge (`DONE`), replay option, and automatic history/XP tracking.
 - **Learning Levels (Beginner / Intermediate / Advanced):** Structured `LearningLevelsSection` on Dashboard grouping lessons into 3 mastery tiers with live progress bars and direct difficulty-filtered quiz launchers.
 - **Score Calculation System:** Centralized `ScoreSystem` awarding `10 XP` per correct answer plus accuracy bonuses (`+5 / +15 / +25`), letter grades (`A+`–`D`), best session score, and learner ranks (*Beginner → Preposition Master*) displayed on Progress and quiz summary screens.
 - **Instant Answer Checking & Feedback:** Reusable animated `AnswerFeedbackBanner` across both MCQ and Fill-in-the-Blanks with **CORRECT / INCORRECT** badges, side-by-side *You vs. Right* answer diff on mistakes, and grammar explanations.
@@ -126,5 +127,6 @@ flutter run
 | Prompt 13 | Instant Answer Feedback | Added animated `AnswerFeedbackBanner` with CORRECT/INCORRECT badges, You vs. Right diff pills, and explanations across MCQ and Fill-in-the-Blanks. |
 | Prompt 14 | Score Calculation System | Added `ScoreSystem` (XP points, accuracy bonuses, A+–D grades, learner ranks) across Practice, Fill-in-the-Blanks, and Progress. |
 | Prompt 15 | Learning Levels | Added Beginner, Intermediate, and Advanced `LearningLevelsSection` on Dashboard with per-level progress bars and difficulty-filtered quiz launch. |
+| Prompt 16 | Daily Practice Challenge | Added `DailyChallengeCard` on Home with deterministic 5-question daily mix, completion tracking in `shared_preferences`, and direct Practice launch. |
 
 Full commit-by-commit progression history is recorded in [CHANGELOG.md](CHANGELOG.md).

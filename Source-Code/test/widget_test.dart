@@ -329,4 +329,15 @@ void main() {
     expect(find.text('95 XP'), findsOneWidget);
     expect(find.text('Grade: A'), findsOneWidget);
   });
+
+  testWidgets('Home displays Daily Challenge card and launches 5-Q challenge', (tester) async {
+    final controller = PrepwiseController();
+    await tester.pumpWidget(PrepwiseApp(controller: controller));
+    await tester.scrollUntilVisible(find.text('Daily Challenge'), 200, scrollable: find.byType(Scrollable).first);
+    expect(find.text('Daily Challenge'), findsOneWidget);
+    expect(find.text('5 Qs'), findsOneWidget);
+    await tester.tap(find.text('Play'));
+    await tester.pumpAndSettle();
+    expect(find.text('1/5'), findsOneWidget);
+  });
 }

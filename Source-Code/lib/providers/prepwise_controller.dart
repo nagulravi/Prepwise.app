@@ -15,12 +15,14 @@ class PrepwiseController extends ChangeNotifier {
   static const _darkModeKey = 'prepwise_dark_mode';
   static const _usersKey = 'prepwise_registered_users';
   static const _activeUserKey = 'prepwise_active_user_email';
+  static const _dailyChallengeKey = 'prepwise_daily_challenge_date';
 
   final Set<String> _completedLessonIds = <String>{};
   final Set<String> _bookmarkedLessonIds = <String>{};
   final List<QuizSessionRecord> _history = <QuizSessionRecord>[];
   final List<PrepwiseUser> _users = <PrepwiseUser>[];
   String? _activeUserEmail;
+  String? _lastDailyChallengeDate;
   ThemeMode _themeMode = ThemeMode.light;
   bool _loaded = false;
 
@@ -41,6 +43,12 @@ class PrepwiseController extends ChangeNotifier {
   bool get isLoaded => _loaded;
 
   int get totalLessons => PrepositionData.lessons.length;
+  String get _todayIso {
+    final now = DateTime.now();
+    return '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
+  }
+
+  bool get isDailyChallengeCompletedToday => _lastDailyChallengeDate == _todayIso;
   int get completedCount => _completedLessonIds.length;
   int get bookmarkedCount => _bookmarkedLessonIds.length;
   double get masteryProgress => totalLessons == 0 ? 0 : completedCount / totalLessons;
@@ -127,6 +135,7 @@ class PrepwiseController extends ChangeNotifier {
               .toList(),
         );
       _activeUserEmail = prefs.getString(_activeUserKey);
+      _lastDailyChallengeDate = prefs.getString(_dailyChallengeKey);
       final dark = prefs.getBool(_darkModeKey);
       if (dark != null) {
         _themeMode = dark ? ThemeMode.dark : ThemeMode.light;
@@ -185,6 +194,9 @@ class PrepwiseController extends ChangeNotifier {
     if (_history.length > 30) {
       _history.removeRange(30, _history.length);
     }
+    if (categoryLabel == 'Daily Challenge') {
+      _lastDailyChallengeDate = _todayIso;
+    }
     notifyListeners();
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -192,6 +204,9 @@ class PrepwiseController extends ChangeNotifier {
         _historyKey,
         _history.map((item) => jsonEncode(item.toJson())).toList(),
       );
+      if (categoryLabel == 'Daily Challenge') {
+        await prefs.setString(_dailyChallengeKey, _todayIso);
+      }
     } catch (_) {}
   }
 

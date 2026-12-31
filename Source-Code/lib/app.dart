@@ -29,6 +29,7 @@ class _PrepwiseAppState extends State<PrepwiseApp> {
   bool _openSavedFilter = false;
   PrepositionCategory? _practiceLaunchCategory;
   String? _practiceLaunchDifficulty;
+  bool _practiceLaunchDaily = false;
   int _practiceLaunchToken = 0;
 
   @override
@@ -69,6 +70,7 @@ class _PrepwiseAppState extends State<PrepwiseApp> {
     setState(() {
       _practiceLaunchCategory = category;
       _practiceLaunchDifficulty = null;
+      _practiceLaunchDaily = false;
       _practiceLaunchToken++;
       _selectedIndex = 3;
     });
@@ -78,6 +80,17 @@ class _PrepwiseAppState extends State<PrepwiseApp> {
     setState(() {
       _practiceLaunchCategory = null;
       _practiceLaunchDifficulty = difficulty;
+      _practiceLaunchDaily = false;
+      _practiceLaunchToken++;
+      _selectedIndex = 3;
+    });
+  }
+
+  void _startDailyChallenge() {
+    setState(() {
+      _practiceLaunchCategory = null;
+      _practiceLaunchDifficulty = null;
+      _practiceLaunchDaily = true;
       _practiceLaunchToken++;
       _selectedIndex = 3;
     });
@@ -103,6 +116,7 @@ class _PrepwiseAppState extends State<PrepwiseApp> {
           HomeScreen(
             controller: _controller,
             onStartPractice: () => _selectTab(3),
+            onStartDailyChallenge: _startDailyChallenge,
             onBrowseLessons: () => _selectTab(2),
             onOpenDashboard: () => _selectTab(1),
             onOpenProgress: () => _selectTab(4),
@@ -126,6 +140,7 @@ class _PrepwiseAppState extends State<PrepwiseApp> {
             controller: _controller,
             launchCategory: _practiceLaunchCategory,
             launchDifficulty: _practiceLaunchDifficulty,
+            launchDaily: _practiceLaunchDaily,
             launchToken: _practiceLaunchToken,
           ),
           ProgressScreen(controller: _controller),

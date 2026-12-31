@@ -6,6 +6,7 @@ import '../providers/prepwise_controller.dart';
 import '../theme/app_theme.dart';
 import '../utils/score_system.dart';
 import '../widgets/answer_feedback_banner.dart';
+import '../widgets/daily_challenge_card.dart';
 import 'fill_in_blank_screen.dart';
 
 class PracticeScreen extends StatefulWidget {
@@ -14,12 +15,14 @@ class PracticeScreen extends StatefulWidget {
     required this.controller,
     this.launchCategory,
     this.launchDifficulty,
+    this.launchDaily = false,
     this.launchToken = 0,
   });
 
   final PrepwiseController controller;
   final PrepositionCategory? launchCategory;
   final String? launchDifficulty;
+  final bool launchDaily;
   final int launchToken;
 
   @override
@@ -41,7 +44,12 @@ class _PracticeScreenState extends State<PracticeScreen> {
   void didUpdateWidget(covariant PracticeScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.launchToken != oldWidget.launchToken) {
-      if (widget.launchCategory != null) {
+      if (widget.launchDaily) {
+        _startCustomQuiz(
+          label: 'Daily Challenge',
+          pool: buildDailyChallengeQuestions(),
+        );
+      } else if (widget.launchCategory != null) {
         _startQuiz(widget.launchCategory);
       } else if (widget.launchDifficulty != null) {
         _startDifficultyQuiz(widget.launchDifficulty!);
