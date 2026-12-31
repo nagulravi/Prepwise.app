@@ -208,15 +208,15 @@ void main() {
     expect(find.text('after'), findsOneWidget);
   });
 
-  testWidgets('Direction category includes toward and along', (tester) async {
+  testWidgets('Direction category includes toward and out of lessons', (tester) async {
     final controller = PrepwiseController();
     await tester.pumpWidget(PrepwiseApp(controller: controller));
     await tester.tap(find.text('Learn').last);
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(ChoiceChip, 'Direction'));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('along'), 250, scrollable: find.byType(Scrollable).last);
+    await tester.scrollUntilVisible(find.text('out of'), 250, scrollable: find.byType(Scrollable).last);
     expect(find.text('toward'), findsOneWidget);
-    expect(find.text('along'), findsOneWidget);
+    expect(find.text('out of'), findsOneWidget);
   });
 }
