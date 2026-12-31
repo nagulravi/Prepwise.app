@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [0799c09] - 2026-12-31 12:37:07 IST
+
+- **Progression**: `b74a925` --> `8739ba3` --> `0799c09`
+- **Old Commit Hash**: `b74a925`
+- **New Commit Hash**: `0799c09`
+- **Timestamp (IST)**: `2026-12-31 12:37:07 IST`
+- **Commit Message**: `feat(learn): add basic prepositions section with simple explanations`
+
+### Progression Summary
+Added a collapsible `BasicPrepositionsSection` widget at the top of the Learn Guide with a plain-English definition (*"What is a preposition?"*) and visual **AT / ON / IN** cheat pills.
+Added 8 swipeable beginner cards (*in, on, at, to, from, of, with, for*) that open each preposition's full lesson sheet on tap.
+Expanded `PrepositionData.lessons` with `from` and `of` lessons (now 22 total offline lessons).
+Updated `README.md` and added widget test coverage; verified `flutter analyze` (0 issues) and `flutter test` (8/8 passed).
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/` (`2026-12-31__11-43-52.log` and `2026-12-31__12-00-00.log`).
+Per workflow safety rules, keylogger log contents were not read or committed.
+
+---
+
 ## [b74a925] - 2026-12-31 12:31:16 IST
 
 - **Progression**: `3a5f265` --> `6e02b66` --> `b74a925`
