@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [cc50363] - 2026-12-31 15:28:01 IST
+
+- **Progression**: `791a7d8` --> `3dc0ad6` --> `cc50363`
+- **Old Commit Hash**: `791a7d8`
+- **New Commit Hash**: `cc50363`
+- **Timestamp (IST)**: `2026-12-31 15:28:01 IST`
+- **Commit Message**: `feat(profile): add user profile screen with progress and achievements`
+
+### Progression Summary
+Added `ProfileScreen` showing learner avatar/initials, account info (or guest prompt), rank/XP chip, and Sign In / Sign Out controls.
+Added a 6-metric learning progress grid (*Mastery, Lessons, Accuracy, Streak, Quizzes, Saved*) and 8 dynamically unlocked achievement badges.
+Wired profile access into the Home avatar button (when logged in) and the Navigation Drawer.
+Updated `README.md` and added widget test coverage; verified `flutter analyze` (0 issues) and `flutter test` (23/23 passing).
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/`.
+Per workflow safety rules, keylogger log contents were not read or committed.
+
+---
+
 ## [791a7d8] - 2026-12-31 15:26:08 IST
 
 - **Progression**: `98ea4f4` --> `c5081fc` --> `791a7d8`
