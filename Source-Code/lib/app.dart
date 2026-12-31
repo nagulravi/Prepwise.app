@@ -9,6 +9,7 @@ import 'screens/home_screen.dart';
 import 'screens/leaderboard_screen.dart';
 import 'screens/learn_screen.dart';
 import 'screens/practice_screen.dart';
+import 'screens/profile_screen.dart';
 import 'screens/progress_screen.dart';
 import 'screens/search_screen.dart';
 import 'theme/app_theme.dart';
@@ -134,6 +135,14 @@ class _PrepwiseAppState extends State<PrepwiseApp> {
     );
   }
 
+  void _openProfile() {
+    _navigatorKey.currentState?.push(
+      MaterialPageRoute<void>(
+        builder: (_) => ProfileScreen(controller: _controller),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -150,7 +159,7 @@ class _PrepwiseAppState extends State<PrepwiseApp> {
             onOpenSaved: _openBookmarks,
             onOpenCategory: _openCategory,
             onOpenMenu: () => _scaffoldKey.currentState?.openDrawer(),
-            onOpenAuth: () => _openAuth(mode: AuthMode.login),
+            onOpenAuth: () => _controller.isLoggedIn ? _openProfile() : _openAuth(mode: AuthMode.login),
             onOpenSearch: _openSearch,
           ),
           DashboardScreen(
@@ -206,6 +215,10 @@ class _PrepwiseAppState extends State<PrepwiseApp> {
                 _scaffoldKey.currentState?.closeDrawer();
                 _openSearch();
               },
+              onOpenProfile: () {
+                _scaffoldKey.currentState?.closeDrawer();
+                _openProfile();
+              },
             ),
             body: IndexedStack(index: _selectedIndex, children: screens),
             bottomNavigationBar: NavigationBar(
@@ -255,6 +268,7 @@ class _PrepwiseDrawer extends StatelessWidget {
     required this.onOpenLeaderboard,
     required this.onOpenBookmarks,
     required this.onOpenSearch,
+    required this.onOpenProfile,
   });
 
   final PrepwiseController controller;
@@ -264,6 +278,7 @@ class _PrepwiseDrawer extends StatelessWidget {
   final VoidCallback onOpenLeaderboard;
   final VoidCallback onOpenBookmarks;
   final VoidCallback onOpenSearch;
+  final VoidCallback onOpenProfile;
 
   @override
   Widget build(BuildContext context) {
@@ -344,6 +359,15 @@ class _PrepwiseDrawer extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: ListTile(
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+            leading: const Icon(Icons.person_outline_rounded),
+            title: const Text('Profile & Badges'),
+            onTap: onOpenProfile,
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: ListTile(
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
             leading: const Icon(Icons.search_rounded),
             title: const Text('Search'),
             onTap: onOpenSearch,
@@ -402,6 +426,7 @@ class _PrepwiseDrawer extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
+              onTap: onOpenProfile,
             ),
           ),
           Padding(

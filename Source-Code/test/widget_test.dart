@@ -396,4 +396,23 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Examples'), findsWidgets);
   });
+
+  testWidgets('Profile screen displays user progress and unlocked achievements', (tester) async {
+    final controller = PrepwiseController();
+    await controller.registerUser(name: 'Maya Patel', email: 'maya@example.com', password: 'Pass1234');
+    await controller.toggleCompleted('place_in');
+    await controller.recordQuizSession(categoryLabel: 'Mixed Practice', score: 9, total: 10);
+    await tester.pumpWidget(PrepwiseApp(controller: controller));
+    await tester.tap(find.byTooltip('Account (Maya)'));
+    await tester.pumpAndSettle();
+    expect(find.text('Profile & Achievements'), findsOneWidget);
+    expect(find.text('Maya Patel'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Quiz Starter'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('First Step'), findsOneWidget);
+    expect(find.text('Quiz Starter'), findsOneWidget);
+  });
 }
