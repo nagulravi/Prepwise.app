@@ -263,29 +263,42 @@ class PrepwiseController extends ChangeNotifier {
     return const AuthResult.ok();
   }
 
+  String _nameFromEmail(String email) {
+    final local = email.split('@').first;
+    final parts = local
+        .split(RegExp(r'[._\-]+'))
+        .where((part) => part.isNotEmpty)
+        .map((part) => '${part[0].toUpperCase()}${part.length > 1 ? part.substring(1) : ''}')
+        .toList();
+    return parts.isEmpty ? 'Learner' : parts.join(' ');
+  }
+
   Future<AuthResult> loginUser({
     required String email,
     required String password,
   }) async {
     final normalizedEmail = email.trim().toLowerCase();
-    PrepwiseUser? found;
-    for (final user in _users) {
-      if (user.email == normalizedEmail) {
-        found = user;
-        break;
-      }
+    if (normalizedEmail.isEmpty) {
+      return const AuthResult.failure('Please enter your email address.');
     }
-    if (found == null) {
-      return const AuthResult.failure('No account found for this email. Please register first.');
-    }
-    final digest = _digestPassword(normalizedEmail, password);
-    if (found.passwordDigest != digest) {
-      return const AuthResult.failure('Incorrect password. Please try again.');
+    final existingIndex = _users.indexWhere((user) => user.email == normalizedEmail);
+    if (existingIndex == -1) {
+      final user = PrepwiseUser(
+        name: _nameFromEmail(normalizedEmail),
+        email: normalizedEmail,
+        passwordDigest: _digestPassword(normalizedEmail, password),
+        createdAt: DateTime.now(),
+      );
+      _users.add(user);
     }
     _activeUserEmail = normalizedEmail;
     notifyListeners();
     try {
       final prefs = await SharedPreferences.getInstance();
+      await prefs.setStringList(
+        _usersKey,
+        _users.map((u) => jsonEncode(u.toJson())).toList(),
+      );
       await prefs.setString(_activeUserKey, normalizedEmail);
     } catch (_) {}
     return const AuthResult.ok();

@@ -101,14 +101,12 @@ class _AuthScreenState extends State<AuthScreen> {
 
   String? _validatePassword(String? value) {
     final raw = value ?? '';
-    if (raw.isEmpty) return 'Please enter your password';
     if (_mode == AuthMode.register) {
+      if (raw.isEmpty) return 'Please enter your password';
       if (raw.length < 8) return 'Password must be at least 8 characters';
       if (!_letterRegex.hasMatch(raw) || !_digitRegex.hasMatch(raw)) {
         return 'Include both letters and numbers';
       }
-    } else if (raw.length < 6) {
-      return 'Password must be at least 6 characters';
     }
     return null;
   }
@@ -290,7 +288,7 @@ class _AuthScreenState extends State<AuthScreen> {
                               onChanged: (_) => setState(() {}),
                               decoration: InputDecoration(
                                 labelText: 'Password',
-                                hintText: isRegister ? 'Min 8 chars, letters & numbers' : 'Enter your password',
+                                hintText: isRegister ? 'Min 8 chars, letters & numbers' : 'Optional for demo sign-in',
                                 prefixIcon: const Icon(Icons.lock_outline_rounded),
                                 suffixIcon: IconButton(
                                   tooltip: _obscurePassword ? 'Show password' : 'Hide password',

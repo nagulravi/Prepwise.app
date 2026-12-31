@@ -143,6 +143,7 @@ flutter run
 | Prompt 23 | UI Polish & Animations | Refined `AppTheme` with cohesive gradients and styled chips/dialogs/snackbars, and added `FadeSlideIn` animations across Home and tab switches. |
 | Prompt 24 | Full QA & Interaction Tests | Audited all screens, fixed Vocabulary chip hit-test warning, and added end-to-end tests for theme toggling, full 5-Q quiz completion, and 5-tab navigation (27 tests passing). |
 | Prompt 25 | Finalize & Optimize | Added O(1) cached category/ID lookup maps in `PrepositionData`, ran final `flutter analyze` (0 issues) and `flutter test` (28/28 passed), and finalized release documentation. |
+| Release Update | Open Demo Login & APK | Updated Login so any valid email signs in directly (auto-creating a local demo profile if new) and built local Android release APK (`apk/Prepwise-1.0.0.apk`). |
 
 ## Verification Summary
 

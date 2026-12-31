@@ -116,35 +116,21 @@ void main() {
     expect(controller.isLoggedIn, isTrue);
   });
 
-  testWidgets('Login validates credentials and handles wrong password', (tester) async {
+  testWidgets('Login allows any valid email to sign in directly', (tester) async {
     final controller = PrepwiseController();
-    await controller.registerUser(
-      name: 'Arun Kumar',
-      email: 'arun@example.com',
-      password: 'Pass1234',
-    );
-    await controller.logoutUser();
-
     await tester.pumpWidget(PrepwiseApp(controller: controller));
     await tester.tap(find.byTooltip('Sign in or register'));
     await tester.pumpAndSettle();
 
-    await tester.enterText(find.byKey(const ValueKey('auth_email_field')), 'arun@example.com');
-    await tester.enterText(find.byKey(const ValueKey('auth_password_field')), 'Wrong999');
+    await tester.enterText(find.byKey(const ValueKey('auth_email_field')), 'guest.learner@example.com');
     await tester.ensureVisible(find.byKey(const ValueKey('auth_submit_button')));
     await tester.tap(find.byKey(const ValueKey('auth_submit_button')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Incorrect password. Please try again.'), findsOneWidget);
-
-    await tester.enterText(find.byKey(const ValueKey('auth_password_field')), 'Pass1234');
-    await tester.ensureVisible(find.byKey(const ValueKey('auth_submit_button')));
-    await tester.tap(find.byKey(const ValueKey('auth_submit_button')));
-    await tester.pumpAndSettle();
-
-    expect(find.textContaining(RegExp(r'Good (morning|afternoon|evening), Arun!')), findsOneWidget);
-    expect(find.text('Welcome back, Arun!'), findsOneWidget);
+    expect(find.textContaining(RegExp(r'Good (morning|afternoon|evening), Guest!')), findsOneWidget);
+    expect(find.text('Welcome back, Guest!'), findsOneWidget);
     expect(controller.isLoggedIn, isTrue);
+    expect(controller.currentUser?.email, 'guest.learner@example.com');
   });
 
   testWidgets('Dashboard displays preposition learning categories and filters', (tester) async {
