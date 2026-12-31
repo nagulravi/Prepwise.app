@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [e391b96] - 2026-12-31 12:40:25 IST
+
+- **Progression**: `0799c09` --> `faed9a0` --> `e391b96`
+- **Old Commit Hash**: `0799c09`
+- **New Commit Hash**: `e391b96`
+- **Timestamp (IST)**: `2026-12-31 12:40:25 IST`
+- **Commit Message**: `feat(place): add behind and beside prepositions of place with examples`
+
+### Progression Summary
+Added `behind` and `beside` Place lessons with rules, memory tips, examples, and common mistakes (joining `in`, `on`, `under`, `at`, `between`, `among`).
+Added 2 matching Place quiz questions (`q17`, `q18`) bringing totals to 24 lessons and 18 questions.
+Updated `README.md` and widget tests; verified `flutter analyze` (0 issues) and `flutter test` (9/9 passed).
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/`.
+Per workflow safety rules, keylogger log contents were not read or committed.
+
+---
+
 ## [0799c09] - 2026-12-31 12:37:07 IST
 
 - **Progression**: `b74a925` --> `8739ba3` --> `0799c09`
