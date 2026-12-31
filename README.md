@@ -2,7 +2,7 @@
 
 > **Platform:** Android & Web (Flutter)  
 > **Package ID:** `com.example.prepwise`  
-> **Version:** `v1.0.0` (Prompt 11 Milestone)  
+> **Version:** `v1.0.0` (Prompt 12 Milestone)  
 > **Status:** In Progress — Basic Prepositions section, Dashboard, Auth & Home built
 
 ---
@@ -41,6 +41,7 @@
 - **Everyday Vocabulary:** Collapsible `VocabularySection` in **Learn Guide** featuring 10 useful everyday word + preposition pairs (*good at, interested in, proud of, afraid of, depend on, listen to, wait for, apply for, belong to, similar to*) with group filters (*Skills*, *Feelings*, *Actions*, *Daily Use*), plain meanings, and example sentences.
 - **Basic Prepositions Made Simple:** Collapsible quick-start section in **Learn Guide** with a plain-English definition (*"What is a preposition?"*), visual **AT / ON / IN** cheat pills, and swipeable starter cards (`in`, `on`, `at`, `to`, `from`, `of`, `with`, `for`) linked directly to full lesson sheets.
 - **Learn Guide:** 28 curated offline lessons across **Place** (*in, on, at, between, among, under, behind, beside*), **Time** (*at, on, in, since, for, until, before, after*), **Direction** (*to, into, through, across, from, toward, out of*), and **Cause & Agent**, with live search, category filter chips, saved/bookmark filter, and rich bottom-sheet detail views showing rules, memory tips, examples, and *Incorrect vs. Correct* comparisons.
+- **Fill-in-the-Blanks Typing Activity:** Dedicated `FillInBlankScreen` where learners type the missing preposition themselves, with **Hint**, **Show Answer**, instant explanations, live score, and quiz history saving.
 - **Practice Studio (Interactive MCQs):** 22 fill-in-the-blank multiple-choice questions with **Mixed Challenge**, **Quick 5-Q** shuffled sprint, **Hard Challenge** (Medium & Hard), and per-category drills, featuring **A–D letter badges**, instant green/red feedback, grammar explanations, live score tracking, and a **Retry Missed** button.
 - **Progress Tracker:** Overall mastery ring, per-category progress bars, quick-access bookmarked lesson chips, recent quiz session history, and local progress reset confirmation.
 
@@ -118,5 +119,6 @@ flutter run
 | Prompt 9 | Everyday Vocabulary | Added collapsible `VocabularySection` in Learn with 10 everyday word + preposition pairs, group filters, meanings, and examples. |
 | Prompt 10 | Visual Illustrated Examples | Added `PrepositionVisualDiagram` (`CustomPaint`) and collapsible `VisualExamplesSection` gallery in Learn plus diagrams inside lesson detail sheets. |
 | Prompt 11 | Interactive MCQ Quizzes | Added Quick 5-Q shuffled mode, Hard Challenge mode, A–D option badges, and Retry Missed Questions in Practice Studio. |
+| Prompt 12 | Fill-in-the-Blanks Activity | Added `FillInBlankScreen` typing practice with Hint, Show Answer, instant feedback, explanations, and session tracking. |
 
 Full commit-by-commit progression history is recorded in [CHANGELOG.md](CHANGELOG.md).

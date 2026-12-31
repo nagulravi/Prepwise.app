@@ -269,4 +269,21 @@ void main() {
     expect(find.text('C'), findsOneWidget);
     expect(find.text('D'), findsOneWidget);
   });
+
+  testWidgets('Fill in the Blanks checks typed answers and shows hint', (tester) async {
+    final controller = PrepwiseController();
+    await tester.pumpWidget(PrepwiseApp(controller: controller));
+    await tester.tap(find.text('Practice').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Fill in the Blanks'));
+    await tester.pumpAndSettle();
+    expect(find.text('1/8'), findsOneWidget);
+    await tester.tap(find.text('Hint'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Hint: Starts with'), findsOneWidget);
+    await tester.enterText(find.byKey(const ValueKey('fill_blank_input')), 'on');
+    await tester.tap(find.byKey(const ValueKey('fill_blank_check')));
+    await tester.pumpAndSettle();
+    expect(find.text('Correct! Great job!'), findsOneWidget);
+  });
 }
