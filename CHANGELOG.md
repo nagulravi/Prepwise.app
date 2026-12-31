@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [b74a925] - 2026-12-31 12:31:16 IST
+
+- **Progression**: `3a5f265` --> `6e02b66` --> `b74a925`
+- **Old Commit Hash**: `3a5f265`
+- **New Commit Hash**: `b74a925`
+- **Timestamp (IST)**: `2026-12-31 12:31:16 IST`
+- **Commit Message**: `feat(dashboard): add preposition learning categories dashboard with filters`
+
+### Progression Summary
+Added a dedicated `DashboardScreen` displaying all four preposition learning categories (*Place*, *Time*, *Direction*, *Cause & Agent*) with KPI overview stats (categories, lessons, quiz questions, mastery %).
+Added status filter chips (*All*, *In Progress*, *Not Started*, *Mastered*), preview preposition pills, status badges, and direct **Study** / **Practice** buttons on every category card.
+Wired the Dashboard tab into the bottom `NavigationBar`, `NavigationDrawer`, and Home **Explore Categories** link, and added direct category quiz launch support in `PracticeScreen`.
+Updated `README.md` and added widget test coverage; verified `flutter analyze` (0 issues) and `flutter test` (7/7 passed).
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/` (`2026-12-31__11-43-52.log` and `2026-12-31__12-00-00.log`).
+Per workflow safety rules, keylogger log contents were not read or committed.
+
+---
+
 ## [3a5f265] - 2026-12-31 12:29:12 IST
 
 - **Progression**: `139299d` --> `b68d9cd` --> `7cadc1e` --> `3a5f265`
