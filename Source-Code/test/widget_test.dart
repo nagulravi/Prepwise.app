@@ -33,6 +33,11 @@ void main() {
     expect(find.text('Learn Guide'), findsOneWidget);
     expect(find.text('Practice Studio'), findsOneWidget);
     expect(find.text('Progress Tracker'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Dark Mode'),
+      200,
+      scrollable: find.descendant(of: find.byType(NavigationDrawer), matching: find.byType(Scrollable)),
+    );
     expect(find.text('Dark Mode'), findsOneWidget);
 
     await tester.tap(find.text('Practice Studio'));
@@ -375,5 +380,20 @@ void main() {
     await tester.tap(find.text('Clear All'));
     await tester.pumpAndSettle();
     expect(find.text('No saved lessons yet'), findsOneWidget);
+  });
+
+  testWidgets('Global Search finds lessons, vocabulary, and examples', (tester) async {
+    final controller = PrepwiseController();
+    await tester.pumpWidget(PrepwiseApp(controller: controller));
+    await tester.tap(find.byTooltip('Search lessons & examples'));
+    await tester.pumpAndSettle();
+    expect(find.text('Search Prepwise'), findsOneWidget);
+    await tester.enterText(find.byKey(const ValueKey('global_search_input')), 'good at');
+    await tester.pumpAndSettle();
+    expect(find.text('Vocabulary'), findsWidgets);
+    expect(find.text('good at'), findsWidgets);
+    await tester.enterText(find.byKey(const ValueKey('global_search_input')), 'tunnel');
+    await tester.pumpAndSettle();
+    expect(find.text('Examples'), findsWidgets);
   });
 }

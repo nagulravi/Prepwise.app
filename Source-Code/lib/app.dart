@@ -10,6 +10,7 @@ import 'screens/leaderboard_screen.dart';
 import 'screens/learn_screen.dart';
 import 'screens/practice_screen.dart';
 import 'screens/progress_screen.dart';
+import 'screens/search_screen.dart';
 import 'theme/app_theme.dart';
 
 class PrepwiseApp extends StatefulWidget {
@@ -125,6 +126,14 @@ class _PrepwiseAppState extends State<PrepwiseApp> {
     );
   }
 
+  void _openSearch() {
+    _navigatorKey.currentState?.push(
+      MaterialPageRoute<void>(
+        builder: (_) => SearchScreen(controller: _controller),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -142,6 +151,7 @@ class _PrepwiseAppState extends State<PrepwiseApp> {
             onOpenCategory: _openCategory,
             onOpenMenu: () => _scaffoldKey.currentState?.openDrawer(),
             onOpenAuth: () => _openAuth(mode: AuthMode.login),
+            onOpenSearch: _openSearch,
           ),
           DashboardScreen(
             controller: _controller,
@@ -192,6 +202,10 @@ class _PrepwiseAppState extends State<PrepwiseApp> {
                 _scaffoldKey.currentState?.closeDrawer();
                 _openBookmarks();
               },
+              onOpenSearch: () {
+                _scaffoldKey.currentState?.closeDrawer();
+                _openSearch();
+              },
             ),
             body: IndexedStack(index: _selectedIndex, children: screens),
             bottomNavigationBar: NavigationBar(
@@ -240,6 +254,7 @@ class _PrepwiseDrawer extends StatelessWidget {
     required this.onOpenAuth,
     required this.onOpenLeaderboard,
     required this.onOpenBookmarks,
+    required this.onOpenSearch,
   });
 
   final PrepwiseController controller;
@@ -248,6 +263,7 @@ class _PrepwiseDrawer extends StatelessWidget {
   final ValueChanged<AuthMode> onOpenAuth;
   final VoidCallback onOpenLeaderboard;
   final VoidCallback onOpenBookmarks;
+  final VoidCallback onOpenSearch;
 
   @override
   Widget build(BuildContext context) {
@@ -323,6 +339,15 @@ class _PrepwiseDrawer extends StatelessWidget {
         const Padding(
           padding: EdgeInsets.fromLTRB(28, 10, 28, 4),
           child: Divider(),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: ListTile(
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+            leading: const Icon(Icons.search_rounded),
+            title: const Text('Search'),
+            onTap: onOpenSearch,
+          ),
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),

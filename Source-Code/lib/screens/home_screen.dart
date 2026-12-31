@@ -20,6 +20,7 @@ class HomeScreen extends StatelessWidget {
     required this.onOpenCategory,
     required this.onOpenMenu,
     required this.onOpenAuth,
+    this.onOpenSearch,
   });
 
   final PrepwiseController controller;
@@ -32,6 +33,7 @@ class HomeScreen extends StatelessWidget {
   final ValueChanged<PrepositionCategory> onOpenCategory;
   final VoidCallback onOpenMenu;
   final VoidCallback onOpenAuth;
+  final VoidCallback? onOpenSearch;
 
   String _greetingText() {
     final hour = DateTime.now().hour;
@@ -87,6 +89,14 @@ class HomeScreen extends StatelessWidget {
                   ],
                 ),
               ),
+              if (onOpenSearch != null) ...[
+                IconButton.filledTonal(
+                  tooltip: 'Search lessons & examples',
+                  onPressed: onOpenSearch,
+                  icon: const Icon(Icons.search_rounded),
+                ),
+                const SizedBox(width: 8),
+              ],
               IconButton.filledTonal(
                 tooltip: controller.isDarkMode ? 'Switch to light theme' : 'Switch to dark theme',
                 onPressed: controller.toggleTheme,
