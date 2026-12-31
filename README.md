@@ -2,7 +2,7 @@
 
 > **Platform:** Android & Web (Flutter)  
 > **Package ID:** `com.example.prepwise`  
-> **Version:** `v1.0.0` (Prompt 6 Milestone)  
+> **Version:** `v1.0.0` (Prompt 7 Milestone)  
 > **Status:** In Progress — Basic Prepositions section, Dashboard, Auth & Home built
 
 ---
@@ -38,8 +38,8 @@
 - **User Registration & Login (Offline Demo Auth):** Full Material 3 `AuthScreen` with Login/Register switcher, real-time field validation (full name, email format, password length/complexity & strength bar, confirm password match, duplicate email check), show/hide password toggles, inline error feedback, local salted digest storage via `shared_preferences`, personalized greeting by first name, and Sign Out in the Navigation Drawer. *(Note: local offline demo accounts only — no cloud backend.)*
 - **Navigation Menu & Drawer:** Responsive Material 3 bottom `NavigationBar` paired with a slide-out `NavigationDrawer` containing app branding, mastered lessons count, destinations, Dark Mode toggle, and Account controls.
 - **Basic Prepositions Made Simple:** Collapsible quick-start section in **Learn Guide** with a plain-English definition (*"What is a preposition?"*), visual **AT / ON / IN** cheat pills, and swipeable starter cards (`in`, `on`, `at`, `to`, `from`, `of`, `with`, `for`) linked directly to full lesson sheets.
-- **Learn Guide:** 24 curated offline lessons across **Place** (*in, on, at, between, among, under, behind, beside*), **Time**, **Direction**, and **Cause & Agent**, with live search, category filter chips, saved/bookmark filter, and rich bottom-sheet detail views showing rules, memory tips, examples, and *Incorrect vs. Correct* comparisons.
-- **Practice Studio:** 18 fill-in-the-blank quiz questions runnable as a **Mixed Challenge** or by category, featuring real-time green/red feedback, grammar explanations, score tracking, and missed-question review.
+- **Learn Guide:** 26 curated offline lessons across **Place** (*in, on, at, between, among, under, behind, beside*), **Time** (*at, on, in, since, for, until, before, after*), **Direction**, and **Cause & Agent**, with live search, category filter chips, saved/bookmark filter, and rich bottom-sheet detail views showing rules, memory tips, examples, and *Incorrect vs. Correct* comparisons.
+- **Practice Studio:** 20 fill-in-the-blank quiz questions runnable as a **Mixed Challenge** or by category, featuring real-time green/red feedback, grammar explanations, score tracking, and missed-question review.
 - **Progress Tracker:** Overall mastery ring, per-category progress bars, quick-access bookmarked lesson chips, recent quiz session history, and local progress reset confirmation.
 
 ---
@@ -111,5 +111,6 @@ flutter run
 | Prompt 4 | Categories Dashboard | Added dedicated `DashboardScreen` showing all preposition learning categories with status filters, preview word pills, mastery bars, quiz counts, and direct Study/Practice launch actions. |
 | Prompt 5 | Basic Prepositions Section | Added collapsible `BasicPrepositionsSection` in Learn with plain-English explanation, AT/ON/IN cheat pills, 8 starter flashcards, and expanded dataset with `from` and `of` (22 lessons total). |
 | Prompt 6 | Prepositions of Place | Added `behind` and `beside` Place lessons (joining `in`, `on`, `under`, `at`, `between`, `among`) with examples, common mistakes, and 2 new quiz questions (24 lessons, 18 questions). |
+| Prompt 7 | Prepositions of Time | Expanded `at`, `on`, `in` examples and added `before` and `after` Time lessons plus 2 Time quiz questions (26 lessons, 20 questions). |
 
 Full commit-by-commit progression history is recorded in [CHANGELOG.md](CHANGELOG.md).

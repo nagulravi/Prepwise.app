@@ -130,6 +130,7 @@ abstract final class PrepositionData {
       examples: [
         PrepositionExample(sentence: 'The train leaves at 6:45 AM.', highlight: 'at', note: 'Exact clock time'),
         PrepositionExample(sentence: 'Stars shine brightly at night.', highlight: 'at', note: 'Fixed phrase'),
+        PrepositionExample(sentence: 'Let us eat lunch at noon.', highlight: 'at', note: 'Precise moment'),
       ],
       commonMistake: 'The class begins on 9 o’clock.',
       correctUsage: 'The class begins at 9 o’clock.',
@@ -144,6 +145,7 @@ abstract final class PrepositionData {
       examples: [
         PrepositionExample(sentence: 'We have a quiz on Monday.', highlight: 'on', note: 'Day of the week'),
         PrepositionExample(sentence: 'Her exam is on May 14.', highlight: 'on', note: 'Specific date'),
+        PrepositionExample(sentence: 'They always celebrate on New Year’s Day.', highlight: 'on', note: 'Special day'),
       ],
       commonMistake: 'See you in Friday morning.',
       correctUsage: 'See you on Friday morning.',
@@ -158,6 +160,7 @@ abstract final class PrepositionData {
       examples: [
         PrepositionExample(sentence: 'The monsoon arrives in June.', highlight: 'in', note: 'Month'),
         PrepositionExample(sentence: 'He graduated in 2025.', highlight: 'in', note: 'Year'),
+        PrepositionExample(sentence: 'Flowers bloom in spring.', highlight: 'in', note: 'Season'),
       ],
       commonMistake: 'I was born on December.',
       correctUsage: 'I was born in December.',
@@ -203,6 +206,34 @@ abstract final class PrepositionData {
       ],
       commonMistake: 'The shop is open by 9 PM tonight.',
       correctUsage: 'The shop is open until 9 PM tonight.',
+    ),
+    PrepositionLesson(
+      id: 'time_before',
+      word: 'before',
+      category: PrepositionCategory.time,
+      summary: 'Earlier than a specific time or event',
+      rule: 'Use "before" when one action happens prior to another time, date, or event.',
+      tip: 'Earlier on the timeline → "before".',
+      examples: [
+        PrepositionExample(sentence: 'Wash your hands before dinner.', highlight: 'before', note: 'Earlier than event'),
+        PrepositionExample(sentence: 'Submit the form before Friday.', highlight: 'before', note: 'Deadline'),
+      ],
+      commonMistake: 'Finish the task after the deadline passes.',
+      correctUsage: 'Finish the task before the deadline.',
+    ),
+    PrepositionLesson(
+      id: 'time_after',
+      word: 'after',
+      category: PrepositionCategory.time,
+      summary: 'Later than a specific time or event',
+      rule: 'Use "after" to show that something takes place following another event or time.',
+      tip: 'Later on the timeline → "after".',
+      examples: [
+        PrepositionExample(sentence: 'We walked home after school.', highlight: 'after', note: 'Following event'),
+        PrepositionExample(sentence: 'Call me after 7 PM.', highlight: 'after', note: 'Later time'),
+      ],
+      commonMistake: 'We rested before the long match ended.',
+      correctUsage: 'We rested after the long match.',
     ),
 
     // Direction
@@ -529,6 +560,26 @@ abstract final class PrepositionData {
       options: ['beside', 'under', 'through', 'at'],
       correctAnswer: 'beside',
       explanation: 'Use "beside" to mean directly next to or at the side of something.',
+      difficulty: 'Easy',
+    ),
+    PracticeQuestion(
+      id: 'q19',
+      category: PrepositionCategory.time,
+      sentenceBefore: 'Please review your notes',
+      sentenceAfter: 'the test begins.',
+      options: ['before', 'in', 'at', 'under'],
+      correctAnswer: 'before',
+      explanation: 'Use "before" for an action that happens earlier than an event.',
+      difficulty: 'Easy',
+    ),
+    PracticeQuestion(
+      id: 'q20',
+      category: PrepositionCategory.time,
+      sentenceBefore: 'Let us grab coffee',
+      sentenceAfter: 'the meeting ends.',
+      options: ['after', 'on', 'since', 'between'],
+      correctAnswer: 'after',
+      explanation: 'Use "after" when one event follows another in time.',
       difficulty: 'Easy',
     ),
   ];
