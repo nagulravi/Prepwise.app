@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [632958a] - 2026-12-31 15:03:23 IST
+
+- **Progression**: `a9b39c8` --> `c113472` --> `632958a`
+- **Old Commit Hash**: `a9b39c8`
+- **New Commit Hash**: `632958a`
+- **Timestamp (IST)**: `2026-12-31 15:03:23 IST`
+- **Commit Message**: `feat(quiz): add Quick 5-Q, Hard Challenge, A-D badges, and retry missed MCQs`
+
+### Progression Summary
+Added **Quick 5-Q** (shuffled sprint) and **Hard Challenge** (Medium & Hard) quiz modes to the Practice Studio hub.
+Added **A–D letter badges** on every multiple-choice option card with color transitions on selection.
+Added a **Retry Missed Questions** button on the quiz results summary screen and persisted quiz mode labels in session history.
+Updated `README.md` and added widget tests; verified `flutter analyze` (0 issues) and `flutter test` (14/14 passed).
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/`.
+Per workflow safety rules, keylogger log contents were not read or committed.
+
+---
+
 ## [a9b39c8] - 2026-12-31 15:00:33 IST
 
 - **Progression**: `80bb473` --> `a4963fc` --> `a9b39c8`
