@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [139299d] - 2026-12-31 12:14:25 IST
+
+- **Progression**: `74e46af` --> `d9e371e` --> `139299d`
+- **Old Commit Hash**: `74e46af`
+- **New Commit Hash**: `139299d`
+- **Timestamp (IST)**: `2026-12-31 12:14:25 IST`
+- **Commit Message**: `feat(home): design welcome home page with quick menu and drawer navigation`
+
+### Progression Summary
+Redesigned the Prepwise home page with a branded logo header, menu button, time-of-day welcome greeting, and decorated hero banner displaying live mastery progress.
+Added a Quick Menu navigation row (*Learn*, *Practice*, *Saved*, *Progress*) plus a deep link into bookmarked lessons on the Learn screen.
+Added a Material 3 slide-out `NavigationDrawer` containing app branding, mastered lessons count, section navigation, and a Dark Mode switch.
+Updated `README.md` and widget tests; verified `flutter analyze` (0 issues) and `flutter test` (4/4 passed).
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/` (`2026-12-31__11-43-52.log` and `2026-12-31__12-00-00.log`).
+Per workflow safety rules, keylogger log contents were not read or committed.
+
+---
+
 ## [74e46af] - 2026-12-31 12:03:57 IST
 
 - **Progression**: `a95a8d8` --> `74e46af`
