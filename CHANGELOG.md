@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [98ea4f4] - 2026-12-31 15:24:06 IST
+
+- **Progression**: `ea99e56` --> `84fd389` --> `98ea4f4`
+- **Old Commit Hash**: `ea99e56`
+- **New Commit Hash**: `98ea4f4`
+- **Timestamp (IST)**: `2026-12-31 15:24:06 IST`
+- **Commit Message**: `feat(bookmarks): add saved lessons screen with filters and clear all`
+
+### Progression Summary
+Added dedicated `BookmarksScreen` displaying saved preposition lessons with count badge, category filter chips, individual remove, and Clear All confirmation dialog.
+Added `clearBookmarks()` to `PrepwiseController` and snackbar confirmations when saving/removing bookmarks on Learn Guide and Bookmarks.
+Wired Saved Lessons navigation into Home Quick Menu and the Navigation Drawer.
+Updated `README.md` and added widget test coverage; verified `flutter analyze` (0 issues) and `flutter test` (21/21 passing after scroll fix).
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/`.
+Per workflow safety rules, keylogger log contents were not read or committed.
+
+---
+
 ## [ea99e56] - 2026-12-31 15:20:10 IST
 
 - **Progression**: `cd489f3` --> `cdd8297` --> `ea99e56`
