@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [416b494] - 2026-12-31 15:34:24 IST
+
+- **Progression**: `041ff41` --> `19a9621` --> `416b494`
+- **Old Commit Hash**: `041ff41`
+- **New Commit Hash**: `416b494`
+- **Timestamp (IST)**: `2026-12-31 15:34:24 IST`
+- **Commit Message**: `feat(ui): refine theme palette, styling tokens, and fade-slide animations`
+
+### Progression Summary
+Refined `AppTheme` with cohesive light/dark palette tokens, `heroGradient` / `warmGradient`, and consistent Material 3 styling for chips, dialogs, floating snackbars, dividers, and list tiles.
+Added reusable `FadeSlideIn` and `TabTransition` animation widgets for smooth entrance effects without resetting `IndexedStack` state.
+Applied `FadeSlideIn` and `heroGradient` to Home and `TabTransition` to tab navigation in `PrepwiseApp`.
+Updated `README.md` and fixed Vocabulary chip scroll position; verified `flutter analyze` (0 issues) and `flutter test` (24/24 passed).
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/`.
+Per workflow safety rules, keylogger log contents were not read or committed.
+
+---
+
 ## [041ff41] - 2026-12-31 15:32:42 IST
 
 - **Progression**: `cc50363` --> `b230f0e` --> `041ff41`
