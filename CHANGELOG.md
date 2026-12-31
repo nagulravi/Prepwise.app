@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [49dd554] - 2026-12-31 15:45:46 IST
+
+- **Progression**: `5e45d41` --> `09f17e7` --> `49dd554`
+- **Old Commit Hash**: `5e45d41`
+- **New Commit Hash**: `49dd554`
+- **Timestamp (IST)**: `2026-12-31 15:45:46 IST`
+- **Commit Message**: `ci(android): add GitHub Actions workflow to build and release APK`
+
+### Progression Summary
+Added `.github/workflows/build-apk.yml` to build the Android release APK (`Prepwise-1.0.0.apk`) automatically on GitHub Actions using Java 17 and Flutter stable.
+Configured artifact upload (`Prepwise-1.0.0-apk`) and GitHub Release publishing (`v1.0.0`) so a direct APK download link is generated without requiring a local Android SDK.
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/`.
+Per workflow safety rules, keylogger log contents were not read or committed.
+
+---
+
 ## [5e45d41] - 2026-12-31 15:40:28 IST
 
 - **Progression**: `32612e5` --> `0337cc1` --> `5e45d41`
