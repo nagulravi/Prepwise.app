@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [a8511c9] - 2026-12-31 15:13:37 IST
+
+- **Progression**: `1a2e64d` --> `09b4dc2` --> `a8511c9`
+- **Old Commit Hash**: `1a2e64d`
+- **New Commit Hash**: `a8511c9`
+- **Timestamp (IST)**: `2026-12-31 15:13:37 IST`
+- **Commit Message**: `feat(score): add XP score calculation, grades, and learner rank system`
+
+### Progression Summary
+Added centralized `ScoreSystem` awarding `10 XP` per correct answer plus accuracy bonuses (`+5 / +15 / +25`), letter grades (`A+`–`D`), and learner ranks (*Beginner → Preposition Master*).
+Added `totalPoints`, `learnerRank`, `overallGrade`, and `bestSessionScore` getters to `PrepwiseController`.
+Displayed earned points and grade chips on Practice and Fill-in-the-Blanks summaries, plus a **Score & Rank System** card and grade badges in Progress.
+Updated `README.md` and added unit + widget tests; verified `flutter analyze` (0 issues) and `flutter test` (18/18 passed).
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/`.
+Per workflow safety rules, keylogger log contents were not read or committed.
+
+---
+
 ## [1a2e64d] - 2026-12-31 15:10:15 IST
 
 - **Progression**: `2ec6b62` --> `145a0bd` --> `1a2e64d`
