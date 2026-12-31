@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [52555b3] - 2026-12-31 14:49:02 IST
+
+- **Progression**: `ed40797` --> `52555b3`
+- **Old Commit Hash**: `ed40797`
+- **New Commit Hash**: `52555b3`
+- **Timestamp (IST)**: `2026-12-31 14:49:02 IST`
+- **Commit Message**: `feat(direction): add toward and out of prepositions of direction and movement`
+
+### Progression Summary
+Added `toward` and `out of` Direction & Movement lessons with practical examples, rules, memory tips, and common mistakes (joining `to`, `into`, `through`, `across`, `from`).
+Added 2 matching Direction quiz questions (`q21`, `q22`) bringing totals to 28 lessons and 22 questions.
+Updated `README.md` and widget tests; verified `flutter analyze` (0 issues) and `flutter test` (11/11 passed).
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/`.
+Per workflow safety rules, keylogger log contents were not read or committed.
+
+---
+
 ## [9cea366] - 2026-12-31 12:47:02 IST
 
 - **Progression**: `e391b96` --> `0a64f7d` --> `9cea366`
