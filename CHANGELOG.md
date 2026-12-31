@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [32612e5] - 2026-12-31 15:38:11 IST
+
+- **Progression**: `eb534c3` --> `87ead63` --> `32612e5`
+- **Old Commit Hash**: `eb534c3`
+- **New Commit Hash**: `32612e5`
+- **Timestamp (IST)**: `2026-12-31 15:38:11 IST`
+- **Commit Message**: `chore(release): optimize lookups and finalize Prepwise v1.0.0`
+
+### Progression Summary
+Added cached O(1) lookup maps (`_lessonsByCategory`, `_questionsByCategory`, `_lessonsById`) and `lessonById()` in `PrepositionData` to eliminate repeated list allocations during rebuilds.
+Finalized `README.md` for **v1.0.0** with the complete 25-prompt progression table and verification summary.
+Added cache consistency unit test; verified final `flutter analyze` (0 issues) and `flutter test` (28/28 passed, 0 warnings).
+Completed all 25 prompts cleanly across 54 commits on `main` pushed to `origin/main`.
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/`.
+Per workflow safety rules, keylogger log contents were not read or committed.
+
+---
+
 ## [eb534c3] - 2026-12-31 15:36:11 IST
 
 - **Progression**: `416b494` --> `dcda175` --> `eb534c3`
