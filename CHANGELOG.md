@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [041ff41] - 2026-12-31 15:32:42 IST
+
+- **Progression**: `cc50363` --> `b230f0e` --> `041ff41`
+- **Old Commit Hash**: `cc50363`
+- **New Commit Hash**: `041ff41`
+- **Timestamp (IST)**: `2026-12-31 15:32:42 IST`
+- **Commit Message**: `feat(responsive): add adaptive layouts for mobile, tablet, and desktop`
+
+### Progression Summary
+Added `ResponsiveBreakpoints` and `ResponsiveContent` helpers defining mobile, tablet, and desktop breakpoints and centered max-width constraints.
+Updated `PrepwiseApp` to switch cleanly between bottom `NavigationBar` (mobile/compact), compact `NavigationRail` (tablet landscape), and extended `NavigationRail` (desktop).
+Made the Home category grid adapt dynamically between 2 and 4 columns based on available width.
+Updated `README.md` and added widget test coverage; verified `flutter analyze` (0 issues) and `flutter test` (24/24 passed).
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/`.
+Per workflow safety rules, keylogger log contents were not read or committed.
+
+---
+
 ## [cc50363] - 2026-12-31 15:28:01 IST
 
 - **Progression**: `791a7d8` --> `3dc0ad6` --> `cc50363`
