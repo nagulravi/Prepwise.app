@@ -63,7 +63,7 @@ void main() {
     await tester.tap(find.text('Mixed Challenge'));
     await tester.pumpAndSettle();
 
-    expect(find.text('1/16'), findsOneWidget);
+    expect(find.text('1/18'), findsOneWidget);
     await tester.tap(find.text('on'));
     await tester.pumpAndSettle();
 
@@ -146,8 +146,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Learning Dashboard'), findsOneWidget);
-    expect(find.text('22'), findsOneWidget);
-    expect(find.text('16'), findsOneWidget);
+    expect(find.text('24'), findsOneWidget);
+    expect(find.text('18'), findsOneWidget);
     expect(find.text('Place'), findsOneWidget);
 
     await tester.scrollUntilVisible(find.text('Time'), 250, scrollable: find.byType(Scrollable).first);
@@ -179,5 +179,17 @@ void main() {
     await tester.tap(find.text('Inside something or in a month/year'));
     await tester.pumpAndSettle();
     expect(find.text('Core Rule'), findsOneWidget);
+  });
+
+  testWidgets('Place category includes behind and beside lessons', (tester) async {
+    final controller = PrepwiseController();
+    await tester.pumpWidget(PrepwiseApp(controller: controller));
+    await tester.tap(find.text('Learn').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Place'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('beside'), 250, scrollable: find.byType(Scrollable).last);
+    expect(find.text('behind'), findsOneWidget);
+    expect(find.text('beside'), findsOneWidget);
   });
 }

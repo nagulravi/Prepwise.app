@@ -90,6 +90,34 @@ abstract final class PrepositionData {
       commonMistake: 'The shoes are in the bed.',
       correctUsage: 'The shoes are under the bed.',
     ),
+    PrepositionLesson(
+      id: 'place_behind',
+      word: 'behind',
+      category: PrepositionCategory.place,
+      summary: 'At the back side of someone or something',
+      rule: 'Use "behind" when something is located further back or hidden at the rear of another object.',
+      tip: 'Opposite of "in front of" — picture standing at the back.',
+      examples: [
+        PrepositionExample(sentence: 'The backpack is behind the door.', highlight: 'behind', note: 'Rear side'),
+        PrepositionExample(sentence: 'The sun disappeared behind the clouds.', highlight: 'behind', note: 'Hidden at the back'),
+      ],
+      commonMistake: 'She hid under the curtain back.',
+      correctUsage: 'She hid behind the curtain.',
+    ),
+    PrepositionLesson(
+      id: 'place_beside',
+      word: 'beside',
+      category: PrepositionCategory.place,
+      summary: 'Directly next to or at the side of something',
+      rule: 'Use "beside" to show something is placed right next to another person or object.',
+      tip: 'Think "by the side of" = beside (do not confuse with "besides", meaning "in addition").',
+      examples: [
+        PrepositionExample(sentence: 'Sit beside me near the window.', highlight: 'beside', note: 'Next to'),
+        PrepositionExample(sentence: 'A lamp stands beside the bed.', highlight: 'beside', note: 'At the side'),
+      ],
+      commonMistake: 'She sat besides her best friend.',
+      correctUsage: 'She sat beside her best friend.',
+    ),
 
     // Time
     PrepositionLesson(
@@ -481,6 +509,26 @@ abstract final class PrepositionData {
       options: ['about', 'by', 'into', 'under'],
       correctAnswer: 'about',
       explanation: 'Use "about" to introduce the topic of learning, reading, or speaking.',
+      difficulty: 'Easy',
+    ),
+    PracticeQuestion(
+      id: 'q17',
+      category: PrepositionCategory.place,
+      sentenceBefore: 'The bicycle is parked',
+      sentenceAfter: 'the garden wall out of sight.',
+      options: ['behind', 'on', 'between', 'since'],
+      correctAnswer: 'behind',
+      explanation: 'Use "behind" when something is at the back side or hidden behind an object.',
+      difficulty: 'Easy',
+    ),
+    PracticeQuestion(
+      id: 'q18',
+      category: PrepositionCategory.place,
+      sentenceBefore: 'Please place the water bottle',
+      sentenceAfter: 'your laptop.',
+      options: ['beside', 'under', 'through', 'at'],
+      correctAnswer: 'beside',
+      explanation: 'Use "beside" to mean directly next to or at the side of something.',
       difficulty: 'Easy',
     ),
   ];
