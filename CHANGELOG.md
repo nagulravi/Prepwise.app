@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [791a7d8] - 2026-12-31 15:26:08 IST
+
+- **Progression**: `98ea4f4` --> `c5081fc` --> `791a7d8`
+- **Old Commit Hash**: `98ea4f4`
+- **New Commit Hash**: `791a7d8`
+- **Timestamp (IST)**: `2026-12-31 15:26:08 IST`
+- **Commit Message**: `feat(search): add unified search for lessons, vocabulary, and examples`
+
+### Progression Summary
+Added unified `SearchScreen` searching across **Preposition Lessons**, **Everyday Vocabulary**, and **Example Sentences** simultaneously.
+Included scope filter chips (*All, Lessons, Vocabulary, Examples*), quick suggestion chips, clear button, and live match count.
+Wired Search into the Home top bar and Navigation Drawer, updated `README.md`, and added widget test coverage.
+Verified `flutter analyze` (0 issues) and `flutter test` (22/22 passing after scrolling drawer test to Dark Mode).
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/`.
+Per workflow safety rules, keylogger log contents were not read or committed.
+
+---
+
 ## [98ea4f4] - 2026-12-31 15:24:06 IST
 
 - **Progression**: `ea99e56` --> `84fd389` --> `98ea4f4`
