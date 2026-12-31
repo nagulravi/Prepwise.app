@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [a9b39c8] - 2026-12-31 15:00:33 IST
+
+- **Progression**: `80bb473` --> `a4963fc` --> `a9b39c8`
+- **Old Commit Hash**: `80bb473`
+- **New Commit Hash**: `a9b39c8`
+- **Timestamp (IST)**: `2026-12-31 15:00:33 IST`
+- **Commit Message**: `feat(visual): add illustrated preposition diagrams and visual examples gallery`
+
+### Progression Summary
+Added `PrepositionVisualDiagram` (`CustomPaint`) illustrating spatial, movement, and timeline prepositions (*in, on, under, behind, beside, between, among, at, to, from, into, out of, through, across, before, after, since, for, until*).
+Added collapsible `VisualExamplesSection` gallery in the Learn Guide and embedded visual diagrams inside every lesson detail sheet.
+Updated `README.md` and added widget test coverage; verified `flutter analyze` (0 issues) and `flutter test` (13/13 passed).
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/`.
+Per workflow safety rules, keylogger log contents were not read or committed.
+
+---
+
 ## [80bb473] - 2026-12-31 14:55:57 IST
 
 - **Progression**: `52555b3` --> `1bc2cf0` --> `80bb473`
