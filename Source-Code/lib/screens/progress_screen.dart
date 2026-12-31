@@ -58,6 +58,9 @@ class ProgressScreen extends StatelessWidget {
     final bookmarkedLessons = PrepositionData.lessons
         .where((l) => controller.isLessonBookmarked(l.id))
         .toList(growable: false);
+    final completedLessons = PrepositionData.lessons
+        .where((l) => controller.isLessonCompleted(l.id))
+        .toList(growable: false);
 
     return SafeArea(
       child: ListView(
@@ -280,6 +283,61 @@ class ProgressScreen extends StatelessWidget {
               ),
             ),
           ),
+          const SizedBox(height: 22),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'Completed Lessons',
+                  style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+                ),
+              ),
+              Text(
+                '${completedLessons.length}/${controller.totalLessons}',
+                style: theme.textTheme.labelMedium?.copyWith(
+                  color: AppTheme.successGreen,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          if (completedLessons.isEmpty)
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Row(
+                  children: [
+                    Icon(Icons.check_circle_outline_rounded, color: colors.onSurfaceVariant),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        'No completed lessons yet. Open any lesson and tap "Mark Lesson as Learned".',
+                        style: theme.textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            )
+          else
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: completedLessons
+                  .map(
+                    (lesson) => ActionChip(
+                      avatar: const Icon(Icons.check_circle_rounded, size: 16, color: AppTheme.successGreen),
+                      label: Text('${lesson.word} (${lesson.category.label})'),
+                      onPressed: () => showLessonDetailSheet(
+                        context: context,
+                        lesson: lesson,
+                        controller: controller,
+                      ),
+                    ),
+                  )
+                  .toList(),
+            ),
           if (bookmarkedLessons.isNotEmpty) ...[
             const SizedBox(height: 22),
             Text(
@@ -305,6 +363,49 @@ class ProgressScreen extends StatelessWidget {
                   .toList(),
             ),
           ],
+          const SizedBox(height: 22),
+          Text(
+            'Quiz Scores Summary',
+            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 10),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 10),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: _ScoreMiniMetric(
+                      value: '${controller.history.length}',
+                      label: 'Quizzes',
+                      color: AppTheme.primarySeed,
+                    ),
+                  ),
+                  Expanded(
+                    child: _ScoreMiniMetric(
+                      value: '${controller.totalQuestionsAnswered}',
+                      label: 'Answered',
+                      color: AppTheme.accentTeal,
+                    ),
+                  ),
+                  Expanded(
+                    child: _ScoreMiniMetric(
+                      value: '${controller.totalCorrectAnswers}',
+                      label: 'Correct',
+                      color: AppTheme.successGreen,
+                    ),
+                  ),
+                  Expanded(
+                    child: _ScoreMiniMetric(
+                      value: '${controller.bestSessionScore}',
+                      label: 'Best pts',
+                      color: AppTheme.accentAmber,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
           const SizedBox(height: 22),
           Text(
             'Recent Quiz History',
@@ -366,6 +467,39 @@ class ProgressScreen extends StatelessWidget {
             }),
         ],
       ),
+    );
+  }
+}
+
+class _ScoreMiniMetric extends StatelessWidget {
+  const _ScoreMiniMetric({
+    required this.value,
+    required this.label,
+    required this.color,
+  });
+
+  final String value;
+  final String label;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(
+      children: [
+        Text(
+          value,
+          style: theme.textTheme.titleMedium?.copyWith(
+            fontWeight: FontWeight.w800,
+            color: color,
+          ),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          label,
+          style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+        ),
+      ],
     );
   }
 }

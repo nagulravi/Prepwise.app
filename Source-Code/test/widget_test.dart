@@ -321,6 +321,7 @@ void main() {
 
   testWidgets('Progress tab shows Score & Rank System card', (tester) async {
     final controller = PrepwiseController();
+    await controller.toggleCompleted('place_in');
     await controller.recordQuizSession(categoryLabel: 'Mixed Practice', score: 8, total: 10);
     await tester.pumpWidget(PrepwiseApp(controller: controller));
     await tester.tap(find.text('Progress').last);
@@ -328,6 +329,11 @@ void main() {
     expect(find.text('Score & Rank System'), findsOneWidget);
     expect(find.text('95 XP'), findsOneWidget);
     expect(find.text('Grade: A'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Completed Lessons'), 250, scrollable: find.byType(Scrollable).last);
+    expect(find.text('Completed Lessons'), findsOneWidget);
+    expect(find.text('in (Place)'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Quiz Scores Summary'), 250, scrollable: find.byType(Scrollable).last);
+    expect(find.text('Quiz Scores Summary'), findsOneWidget);
   });
 
   testWidgets('Home displays Daily Challenge card and launches 5-Q challenge', (tester) async {

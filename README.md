@@ -2,7 +2,7 @@
 
 > **Platform:** Android & Web (Flutter)  
 > **Package ID:** `com.example.prepwise`  
-> **Version:** `v1.0.0` (Prompt 16 Milestone)  
+> **Version:** `v1.0.0` (Prompt 17 Milestone)  
 > **Status:** In Progress — Basic Prepositions section, Dashboard, Auth & Home built
 
 ---
@@ -47,7 +47,7 @@
 - **Instant Answer Checking & Feedback:** Reusable animated `AnswerFeedbackBanner` across both MCQ and Fill-in-the-Blanks with **CORRECT / INCORRECT** badges, side-by-side *You vs. Right* answer diff on mistakes, and grammar explanations.
 - **Fill-in-the-Blanks Typing Activity:** Dedicated `FillInBlankScreen` where learners type the missing preposition themselves, with **Hint**, **Show Answer**, instant explanations, live score, and quiz history saving.
 - **Practice Studio (Interactive MCQs):** 22 fill-in-the-blank multiple-choice questions with **Mixed Challenge**, **Quick 5-Q** shuffled sprint, **Hard Challenge** (Medium & Hard), and per-category drills, featuring **A–D letter badges**, instant green/red feedback, grammar explanations, live score tracking, and a **Retry Missed** button.
-- **Progress Tracker:** Overall mastery ring, per-category progress bars, quick-access bookmarked lesson chips, recent quiz session history, and local progress reset confirmation.
+- **Progress Tracker:** Overall mastery ring, Score & Rank card, per-category progress bars, **Completed Lessons** review chips, **Quiz Scores Summary** (*Quizzes, Answered, Correct, Best pts*), bookmarked lesson chips, recent quiz session history, and local progress reset confirmation.
 
 ---
 
@@ -128,5 +128,6 @@ flutter run
 | Prompt 14 | Score Calculation System | Added `ScoreSystem` (XP points, accuracy bonuses, A+–D grades, learner ranks) across Practice, Fill-in-the-Blanks, and Progress. |
 | Prompt 15 | Learning Levels | Added Beginner, Intermediate, and Advanced `LearningLevelsSection` on Dashboard with per-level progress bars and difficulty-filtered quiz launch. |
 | Prompt 16 | Daily Practice Challenge | Added `DailyChallengeCard` on Home with deterministic 5-question daily mix, completion tracking in `shared_preferences`, and direct Practice launch. |
+| Prompt 17 | Progress Tracking Page | Enhanced `ProgressScreen` with Completed Lessons review chips and a Quiz Scores Summary strip (Quizzes, Answered, Correct, Best pts). |
 
 Full commit-by-commit progression history is recorded in [CHANGELOG.md](CHANGELOG.md).
