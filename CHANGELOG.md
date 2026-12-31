@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [3a5f265] - 2026-12-31 12:29:12 IST
+
+- **Progression**: `139299d` --> `b68d9cd` --> `7cadc1e` --> `3a5f265`
+- **Old Commit Hash**: `139299d`
+- **New Commit Hash**: `3a5f265`
+- **Timestamp (IST)**: `2026-12-31 12:29:12 IST`
+- **Commit Message**: `feat(auth): add login and registration screen with validation`
+
+### Progression Summary
+Added `PrepwiseUser` and `AuthResult` models plus local offline demo auth methods (`registerUser`, `loginUser`, `logoutUser`) using salted password digests in `PrepwiseController`.
+Built `AuthScreen` with a Login/Register segmented switcher, full field validation (name, email regex, password strength meter, confirm password match), visibility toggles, and inline error banners.
+Wired account access into the Home header (with personalized greeting and initials avatar) and Navigation Drawer (Sign In, Create Account, user profile, and Sign Out).
+Updated `README.md` and added widget tests covering validation errors, registration, and login flows; verified `flutter analyze` (0 issues) and `flutter test` (6/6 passed).
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/` (`2026-12-31__11-43-52.log` and `2026-12-31__12-00-00.log`).
+Per workflow safety rules, keylogger log contents were not read or committed.
+
+---
+
 ## [139299d] - 2026-12-31 12:14:25 IST
 
 - **Progression**: `74e46af` --> `d9e371e` --> `139299d`
