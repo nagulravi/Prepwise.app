@@ -6,6 +6,7 @@ import '../providers/prepwise_controller.dart';
 import '../theme/app_theme.dart';
 import '../utils/score_system.dart';
 import '../widgets/lesson_detail_sheet.dart';
+import 'leaderboard_screen.dart';
 
 class ProgressScreen extends StatelessWidget {
   const ProgressScreen({
@@ -83,6 +84,16 @@ class ProgressScreen extends StatelessWidget {
                   ],
                 ),
               ),
+              IconButton.filledTonal(
+                tooltip: 'Open leaderboard',
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => LeaderboardScreen(controller: controller),
+                  ),
+                ),
+                icon: const Icon(Icons.emoji_events_outlined),
+              ),
+              const SizedBox(width: 8),
               IconButton.filledTonal(
                 tooltip: 'Reset local progress',
                 onPressed: () => _confirmReset(context),

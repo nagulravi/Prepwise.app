@@ -5,6 +5,7 @@ import 'providers/prepwise_controller.dart';
 import 'screens/auth_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/home_screen.dart';
+import 'screens/leaderboard_screen.dart';
 import 'screens/learn_screen.dart';
 import 'screens/practice_screen.dart';
 import 'screens/progress_screen.dart';
@@ -107,6 +108,14 @@ class _PrepwiseAppState extends State<PrepwiseApp> {
     );
   }
 
+  void _openLeaderboard() {
+    _navigatorKey.currentState?.push(
+      MaterialPageRoute<void>(
+        builder: (_) => LeaderboardScreen(controller: _controller),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -166,6 +175,10 @@ class _PrepwiseAppState extends State<PrepwiseApp> {
                 _scaffoldKey.currentState?.closeDrawer();
                 _openAuth(mode: mode);
               },
+              onOpenLeaderboard: () {
+                _scaffoldKey.currentState?.closeDrawer();
+                _openLeaderboard();
+              },
             ),
             body: IndexedStack(index: _selectedIndex, children: screens),
             bottomNavigationBar: NavigationBar(
@@ -212,12 +225,14 @@ class _PrepwiseDrawer extends StatelessWidget {
     required this.selectedIndex,
     required this.onDestinationSelected,
     required this.onOpenAuth,
+    required this.onOpenLeaderboard,
   });
 
   final PrepwiseController controller;
   final int selectedIndex;
   final ValueChanged<int> onDestinationSelected;
   final ValueChanged<AuthMode> onOpenAuth;
+  final VoidCallback onOpenLeaderboard;
 
   @override
   Widget build(BuildContext context) {
@@ -293,6 +308,15 @@ class _PrepwiseDrawer extends StatelessWidget {
         const Padding(
           padding: EdgeInsets.fromLTRB(28, 10, 28, 4),
           child: Divider(),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: ListTile(
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+            leading: const Icon(Icons.emoji_events_outlined),
+            title: const Text('Leaderboard'),
+            onTap: onOpenLeaderboard,
+          ),
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),

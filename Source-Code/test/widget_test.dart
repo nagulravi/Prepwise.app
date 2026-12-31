@@ -346,4 +346,17 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('1/5'), findsOneWidget);
   });
+
+  testWidgets('Leaderboard ranks current user alongside demo peers', (tester) async {
+    final controller = PrepwiseController();
+    await controller.recordQuizSession(categoryLabel: 'Mixed Practice', score: 10, total: 10);
+    await tester.pumpWidget(PrepwiseApp(controller: controller));
+    await tester.tap(find.text('Progress').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Open leaderboard'));
+    await tester.pumpAndSettle();
+    expect(find.text('Leaderboard'), findsOneWidget);
+    expect(find.text('Top Learners'), findsOneWidget);
+    expect(find.textContaining('You (You)'), findsOneWidget);
+  });
 }
