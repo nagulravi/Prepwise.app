@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:prepwise/app.dart';
 import 'package:prepwise/providers/prepwise_controller.dart';
 import 'package:prepwise/screens/learn_screen.dart';
+import 'package:prepwise/utils/score_system.dart';
 
 void main() {
   setUp(() {
@@ -302,5 +303,25 @@ void main() {
     expect(find.text('INCORRECT'), findsOneWidget);
     expect(find.text('You: in'), findsOneWidget);
     expect(find.text('Right: on'), findsOneWidget);
+  });
+
+  test('ScoreSystem computes points, bonuses, grades, and learner rank', () {
+    final top = ScoreSystem.calculate(score: 9, total: 10);
+    expect(top.basePoints, 90);
+    expect(top.accuracyBonus, 25);
+    expect(top.totalPoints, 115);
+    expect(top.grade, 'A+');
+    expect(ScoreSystem.learnerRank(200), 'Confident Learner');
+  });
+
+  testWidgets('Progress tab shows Score & Rank System card', (tester) async {
+    final controller = PrepwiseController();
+    await controller.recordQuizSession(categoryLabel: 'Mixed Practice', score: 8, total: 10);
+    await tester.pumpWidget(PrepwiseApp(controller: controller));
+    await tester.tap(find.text('Progress').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Score & Rank System'), findsOneWidget);
+    expect(find.text('95 XP'), findsOneWidget);
+    expect(find.text('Grade: A'), findsOneWidget);
   });
 }

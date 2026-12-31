@@ -4,6 +4,7 @@ import '../data/preposition_data.dart';
 import '../models/preposition_models.dart';
 import '../providers/prepwise_controller.dart';
 import '../theme/app_theme.dart';
+import '../utils/score_system.dart';
 import '../widgets/answer_feedback_banner.dart';
 
 class FillInBlankScreen extends StatefulWidget {
@@ -104,7 +105,8 @@ class _FillInBlankScreenState extends State<FillInBlankScreen> {
 
     if (_finished) {
       final total = _questions.length;
-      final pct = total == 0 ? 0 : ((_score / total) * 100).round();
+      final breakdown = ScoreSystem.calculate(score: _score, total: total);
+      final pct = breakdown.percentage;
       return Scaffold(
         appBar: AppBar(title: const Text('Fill in the Blanks')),
         body: SafeArea(
@@ -132,6 +134,14 @@ class _FillInBlankScreenState extends State<FillInBlankScreen> {
                         'You typed $_score out of $total correctly ($pct%)',
                         style: theme.textTheme.titleMedium?.copyWith(color: colors.onSurfaceVariant),
                         textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 10),
+                      Text(
+                        '+${breakdown.totalPoints} pts · Grade ${breakdown.grade}',
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          color: AppTheme.accentAmber,
+                          fontWeight: FontWeight.w800,
+                        ),
                       ),
                       const SizedBox(height: 20),
                       Row(

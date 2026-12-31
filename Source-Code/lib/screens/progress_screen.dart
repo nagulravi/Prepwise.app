@@ -4,6 +4,7 @@ import '../data/preposition_data.dart';
 import '../models/preposition_models.dart';
 import '../providers/prepwise_controller.dart';
 import '../theme/app_theme.dart';
+import '../utils/score_system.dart';
 import '../widgets/lesson_detail_sheet.dart';
 
 class ProgressScreen extends StatelessWidget {
@@ -152,6 +153,78 @@ class ProgressScreen extends StatelessWidget {
               ),
             ),
           ),
+          const SizedBox(height: 16),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(18),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      const Icon(Icons.stars_rounded, color: AppTheme.accentAmber, size: 22),
+                      const SizedBox(width: 8),
+                      Text(
+                        'Score & Rank System',
+                        style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+                      ),
+                      const Spacer(),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: colors.primaryContainer,
+                          borderRadius: BorderRadius.circular(99),
+                        ),
+                        child: Text(
+                          'Grade: ${controller.overallGrade}',
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: colors.primary,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              '${controller.totalPoints} XP',
+                              style: theme.textTheme.headlineSmall?.copyWith(
+                                fontWeight: FontWeight.w800,
+                                color: AppTheme.accentAmber,
+                              ),
+                            ),
+                            Text(
+                              controller.learnerRank,
+                              style: theme.textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Text(
+                            'Best: ${controller.bestSessionScore} pts',
+                            style: theme.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w700),
+                          ),
+                          Text(
+                            'Next: ${ScoreSystem.nextRankTarget(controller.totalPoints)} XP',
+                            style: theme.textTheme.labelSmall?.copyWith(color: colors.onSurfaceVariant),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
           const SizedBox(height: 22),
           Text(
             'Mastery by Category',
@@ -262,7 +335,8 @@ class ProgressScreen extends StatelessWidget {
             )
           else
             ...controller.history.take(10).map((record) {
-              final pct = (record.accuracy * 100).round();
+              final breakdown = ScoreSystem.calculate(score: record.score, total: record.total);
+              final pct = breakdown.percentage;
               return Card(
                 margin: const EdgeInsets.only(bottom: 10),
                 child: ListTile(
@@ -270,7 +344,7 @@ class ProgressScreen extends StatelessWidget {
                     backgroundColor: (pct >= 75 ? AppTheme.successGreen : colors.primary)
                         .withValues(alpha: 0.14),
                     child: Text(
-                      '$pct%',
+                      breakdown.grade,
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w800,
@@ -282,7 +356,7 @@ class ProgressScreen extends StatelessWidget {
                     record.categoryLabel,
                     style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
                   ),
-                  subtitle: Text(_formatDate(record.completedAt)),
+                  subtitle: Text('${_formatDate(record.completedAt)} · +${breakdown.totalPoints} pts'),
                   trailing: Text(
                     '${record.score}/${record.total}',
                     style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),

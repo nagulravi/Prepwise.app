@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../data/preposition_data.dart';
 import '../models/auth_models.dart';
 import '../models/preposition_models.dart';
+import '../utils/score_system.dart';
 
 class PrepwiseController extends ChangeNotifier {
   static const _completedKey = 'prepwise_completed_lessons';
@@ -48,6 +49,16 @@ class PrepwiseController extends ChangeNotifier {
   int get totalCorrectAnswers => _history.fold(0, (sum, item) => sum + item.score);
   double get averageAccuracy =>
       totalQuestionsAnswered == 0 ? 0 : totalCorrectAnswers / totalQuestionsAnswered;
+  int get totalPoints => ScoreSystem.totalPointsFromHistory(_history);
+  String get learnerRank => ScoreSystem.learnerRank(totalPoints);
+  int get overallGradePct => (averageAccuracy * 100).round();
+  String get overallGrade =>
+      totalQuestionsAnswered == 0 ? '--' : ScoreSystem.gradeForPercentage(overallGradePct);
+  int get bestSessionScore => _history.isEmpty
+      ? 0
+      : _history
+          .map((r) => ScoreSystem.calculate(score: r.score, total: r.total).totalPoints)
+          .reduce((a, b) => a > b ? a : b);
 
   int get dailyStreak {
     if (_history.isEmpty) return 0;

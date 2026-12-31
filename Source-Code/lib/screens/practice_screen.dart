@@ -4,6 +4,7 @@ import '../data/preposition_data.dart';
 import '../models/preposition_models.dart';
 import '../providers/prepwise_controller.dart';
 import '../theme/app_theme.dart';
+import '../utils/score_system.dart';
 import '../widgets/answer_feedback_banner.dart';
 import 'fill_in_blank_screen.dart';
 
@@ -574,7 +575,8 @@ class _PracticeScreenState extends State<PracticeScreen> {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final total = _questions.length;
-    final pct = total == 0 ? 0 : ((_score / total) * 100).round();
+    final breakdown = ScoreSystem.calculate(score: _score, total: total);
+    final pct = breakdown.percentage;
 
     return SafeArea(
       child: ListView(
@@ -610,6 +612,21 @@ class _PracticeScreenState extends State<PracticeScreen> {
                   Text(
                     'You scored $_score out of $total ($pct%)',
                     style: theme.textTheme.titleMedium?.copyWith(color: colors.onSurfaceVariant),
+                  ),
+                  const SizedBox(height: 10),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 6,
+                    alignment: WrapAlignment.center,
+                    children: [
+                      Chip(
+                        avatar: const Icon(Icons.stars_rounded, size: 16, color: AppTheme.accentAmber),
+                        label: Text('+${breakdown.totalPoints} pts (bonus +${breakdown.accuracyBonus})'),
+                      ),
+                      Chip(
+                        label: Text('Grade ${breakdown.grade} · ${breakdown.label}'),
+                      ),
+                    ],
                   ),
                   const SizedBox(height: 18),
                   Row(
