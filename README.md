@@ -2,8 +2,8 @@
 
 > **Platform:** Android & Web (Flutter)  
 > **Package ID:** `com.example.prepwise`  
-> **Version:** `v1.0.0` (Prompt 3 Milestone)  
-> **Status:** In Progress — Auth (Login & Registration), Home & Navigation built
+> **Version:** `v1.0.0` (Prompt 4 Milestone)  
+> **Status:** In Progress — Categories Dashboard, Auth, Home & Core Flows built
 
 ---
 
@@ -34,6 +34,7 @@
 ## Key Features
 
 - **Home Dashboard & Welcome Experience:** Branded **Prepwise** header with hamburger menu button, dynamic time-of-day welcome message, decorated hero banner with mastery progress bar, **Start Quick Quiz** / **Browse Lessons** CTAs, **Quick Menu** shortcuts (*Learn*, *Practice*, *Saved*, *Progress*), daily streak / learned count / accuracy stat cards, category mastery grid, light/dark mode toggle, and **Preposition of the Day**.
+- **Learning Categories Dashboard:** Dedicated `DashboardScreen` tab displaying all 4 preposition categories (**Place**, **Time**, **Direction**, **Cause & Agent**) with summary KPIs, status filters (*All*, *In Progress*, *Not Started*, *Mastered*), word previews, mastery bars, and direct **Study** / **Practice** launchers.
 - **User Registration & Login (Offline Demo Auth):** Full Material 3 `AuthScreen` with Login/Register switcher, real-time field validation (full name, email format, password length/complexity & strength bar, confirm password match, duplicate email check), show/hide password toggles, inline error feedback, local salted digest storage via `shared_preferences`, personalized greeting by first name, and Sign Out in the Navigation Drawer. *(Note: local offline demo accounts only — no cloud backend.)*
 - **Navigation Menu & Drawer:** Responsive Material 3 bottom `NavigationBar` paired with a slide-out `NavigationDrawer` containing app branding, mastered lessons count, destinations, Dark Mode toggle, and Account controls.
 - **Learn Guide:** 20 curated offline lessons across **Place**, **Time**, **Direction**, and **Cause & Agent**, with live search, category filter chips, saved/bookmark filter, and rich bottom-sheet detail views showing rules, memory tips, examples, and *Incorrect vs. Correct* comparisons.
@@ -106,5 +107,6 @@ flutter run
 | Prompt 1 | Core Prepwise App | Built modern Material 3 Home, Learn, Practice, and Progress screens with 20 lessons, 16 quiz questions, dark mode, and offline persistence. |
 | Prompt 2 | Home Page & Navigation Menu | Redesigned Home with Prepwise branding, time-of-day welcome message, mastery hero banner, Quick Menu tiles, Saved deep link, and Material 3 slide-out `NavigationDrawer`. |
 | Prompt 3 | Registration & Login | Added offline demo `AuthScreen` with Login/Register modes, full form validation, password strength meter, visibility toggles, local salted digest storage, personalized greeting, and drawer Sign Out. |
+| Prompt 4 | Categories Dashboard | Added dedicated `DashboardScreen` showing all preposition learning categories with status filters, preview word pills, mastery bars, quiz counts, and direct Study/Practice launch actions. |
 
 Full commit-by-commit progression history is recorded in [CHANGELOG.md](CHANGELOG.md).

@@ -137,4 +137,29 @@ void main() {
     expect(find.text('Welcome back, Arun!'), findsOneWidget);
     expect(controller.isLoggedIn, isTrue);
   });
+
+  testWidgets('Dashboard displays preposition learning categories and filters', (tester) async {
+    final controller = PrepwiseController();
+    await tester.pumpWidget(PrepwiseApp(controller: controller));
+
+    await tester.tap(find.text('Dashboard').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Learning Dashboard'), findsOneWidget);
+    expect(find.text('20'), findsOneWidget);
+    expect(find.text('16'), findsOneWidget);
+    expect(find.text('Place'), findsOneWidget);
+
+    await tester.scrollUntilVisible(find.text('Time'), 250, scrollable: find.byType(Scrollable).first);
+    expect(find.text('Time'), findsOneWidget);
+
+    await tester.scrollUntilVisible(find.text('Cause & Agent'), 250, scrollable: find.byType(Scrollable).first);
+    expect(find.text('Cause & Agent'), findsOneWidget);
+
+    await tester.drag(find.byType(ListView).first, const Offset(0, 1200));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Mastered'));
+    await tester.pumpAndSettle();
+    expect(find.text('No categories in this filter'), findsOneWidget);
+  });
 }

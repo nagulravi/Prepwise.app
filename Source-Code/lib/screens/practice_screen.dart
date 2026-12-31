@@ -9,9 +9,13 @@ class PracticeScreen extends StatefulWidget {
   const PracticeScreen({
     super.key,
     required this.controller,
+    this.launchCategory,
+    this.launchToken = 0,
   });
 
   final PrepwiseController controller;
+  final PrepositionCategory? launchCategory;
+  final int launchToken;
 
   @override
   State<PracticeScreen> createState() => _PracticeScreenState();
@@ -26,6 +30,14 @@ class _PracticeScreenState extends State<PracticeScreen> {
   String? _selectedAnswer;
   int _score = 0;
   final List<PracticeQuestion> _missedQuestions = [];
+
+  @override
+  void didUpdateWidget(covariant PracticeScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.launchToken != oldWidget.launchToken && widget.launchCategory != null) {
+      _startQuiz(widget.launchCategory);
+    }
+  }
 
   void _startQuiz(PrepositionCategory? category) {
     final pool = PrepositionData.questionsForCategory(category).toList();

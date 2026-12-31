@@ -12,6 +12,7 @@ class HomeScreen extends StatelessWidget {
     required this.controller,
     required this.onStartPractice,
     required this.onBrowseLessons,
+    required this.onOpenDashboard,
     required this.onOpenProgress,
     required this.onOpenSaved,
     required this.onOpenCategory,
@@ -22,6 +23,7 @@ class HomeScreen extends StatelessWidget {
   final PrepwiseController controller;
   final VoidCallback onStartPractice;
   final VoidCallback onBrowseLessons;
+  final VoidCallback onOpenDashboard;
   final VoidCallback onOpenProgress;
   final VoidCallback onOpenSaved;
   final ValueChanged<PrepositionCategory> onOpenCategory;
@@ -327,9 +329,20 @@ class HomeScreen extends StatelessWidget {
           ),
           const SizedBox(height: 22),
 
-          Text(
-            'Explore Categories',
-            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'Explore Categories',
+                  style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+                ),
+              ),
+              TextButton.icon(
+                onPressed: onOpenDashboard,
+                icon: const Icon(Icons.dashboard_outlined, size: 16),
+                label: const Text('Dashboard'),
+              ),
+            ],
           ),
           const SizedBox(height: 12),
           GridView.builder(

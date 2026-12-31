@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'models/preposition_models.dart';
 import 'providers/prepwise_controller.dart';
 import 'screens/auth_screen.dart';
+import 'screens/dashboard_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/learn_screen.dart';
 import 'screens/practice_screen.dart';
@@ -26,6 +27,8 @@ class _PrepwiseAppState extends State<PrepwiseApp> {
   int _selectedIndex = 0;
   PrepositionCategory? _learnCategory;
   bool _openSavedFilter = false;
+  PrepositionCategory? _practiceLaunchCategory;
+  int _practiceLaunchToken = 0;
 
   @override
   void initState() {
@@ -50,7 +53,7 @@ class _PrepwiseAppState extends State<PrepwiseApp> {
   void _selectTab(int index, {PrepositionCategory? category, bool savedOnly = false}) {
     setState(() {
       _selectedIndex = index;
-      if (index == 1) {
+      if (index == 2) {
         _learnCategory = category;
         _openSavedFilter = savedOnly;
       }
@@ -58,7 +61,15 @@ class _PrepwiseAppState extends State<PrepwiseApp> {
   }
 
   void _openCategory(PrepositionCategory category) {
-    _selectTab(1, category: category);
+    _selectTab(2, category: category);
+  }
+
+  void _practiceCategory(PrepositionCategory category) {
+    setState(() {
+      _practiceLaunchCategory = category;
+      _practiceLaunchToken++;
+      _selectedIndex = 3;
+    });
   }
 
   void _openAuth({AuthMode mode = AuthMode.login}) {
@@ -80,20 +91,30 @@ class _PrepwiseAppState extends State<PrepwiseApp> {
         final screens = <Widget>[
           HomeScreen(
             controller: _controller,
-            onStartPractice: () => _selectTab(2),
-            onBrowseLessons: () => _selectTab(1),
-            onOpenProgress: () => _selectTab(3),
-            onOpenSaved: () => _selectTab(1, savedOnly: true),
+            onStartPractice: () => _selectTab(3),
+            onBrowseLessons: () => _selectTab(2),
+            onOpenDashboard: () => _selectTab(1),
+            onOpenProgress: () => _selectTab(4),
+            onOpenSaved: () => _selectTab(2, savedOnly: true),
             onOpenCategory: _openCategory,
             onOpenMenu: () => _scaffoldKey.currentState?.openDrawer(),
             onOpenAuth: () => _openAuth(mode: AuthMode.login),
+          ),
+          DashboardScreen(
+            controller: _controller,
+            onStudyCategory: _openCategory,
+            onPracticeCategory: _practiceCategory,
           ),
           LearnScreen(
             controller: _controller,
             initialCategory: _learnCategory,
             initialBookmarksOnly: _openSavedFilter,
           ),
-          PracticeScreen(controller: _controller),
+          PracticeScreen(
+            controller: _controller,
+            launchCategory: _practiceLaunchCategory,
+            launchToken: _practiceLaunchToken,
+          ),
           ProgressScreen(controller: _controller),
         ];
 
@@ -127,6 +148,11 @@ class _PrepwiseAppState extends State<PrepwiseApp> {
                   icon: Icon(Icons.home_outlined),
                   selectedIcon: Icon(Icons.home_rounded),
                   label: 'Home',
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.dashboard_outlined),
+                  selectedIcon: Icon(Icons.dashboard_rounded),
+                  label: 'Dashboard',
                 ),
                 NavigationDestination(
                   icon: Icon(Icons.menu_book_outlined),
@@ -215,6 +241,11 @@ class _PrepwiseDrawer extends StatelessWidget {
           icon: Icon(Icons.home_outlined),
           selectedIcon: Icon(Icons.home_rounded),
           label: Text('Home'),
+        ),
+        const NavigationDrawerDestination(
+          icon: Icon(Icons.dashboard_outlined),
+          selectedIcon: Icon(Icons.dashboard_rounded),
+          label: Text('Dashboard'),
         ),
         const NavigationDrawerDestination(
           icon: Icon(Icons.menu_book_outlined),
