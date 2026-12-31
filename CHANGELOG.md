@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [eb534c3] - 2026-12-31 15:36:11 IST
+
+- **Progression**: `416b494` --> `dcda175` --> `eb534c3`
+- **Old Commit Hash**: `416b494`
+- **New Commit Hash**: `eb534c3`
+- **Timestamp (IST)**: `2026-12-31 15:36:11 IST`
+- **Commit Message**: `test(qa): fix hit-test warnings and add end-to-end quiz and navigation tests`
+
+### Progression Summary
+Audited all pages, quiz interactions, navigation tabs, and theme toggling across Prepwise.
+Fixed the Vocabulary `ChoiceChip` hit-test warning using `Scrollable.ensureVisible` so the entire test suite runs with zero warnings.
+Added end-to-end widget tests for theme toggling, full 5-question quiz completion with XP recording, and 5-tab navigation.
+Updated `README.md`; verified `flutter analyze` (0 issues) and `flutter test` (27/27 passed, 0 warnings).
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/`.
+Per workflow safety rules, keylogger log contents were not read or committed.
+
+---
+
 ## [416b494] - 2026-12-31 15:34:24 IST
 
 - **Progression**: `041ff41` --> `19a9621` --> `416b494`
