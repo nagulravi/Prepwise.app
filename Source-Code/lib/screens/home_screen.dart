@@ -3,8 +3,10 @@ import 'package:material_ui/material_ui.dart';
 import '../data/preposition_data.dart';
 import '../models/preposition_models.dart';
 import '../providers/prepwise_controller.dart';
+import '../theme/app_theme.dart';
 import '../widgets/category_card.dart';
 import '../widgets/daily_challenge_card.dart';
+import '../widgets/fade_slide_in.dart';
 import '../widgets/lesson_detail_sheet.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -136,16 +138,13 @@ class HomeScreen extends StatelessWidget {
           const SizedBox(height: 18),
 
           // Hero welcome banner with subtle decorative accents and mastery meter
-          ClipRRect(
-            borderRadius: BorderRadius.circular(26),
-            child: Container(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [colors.primary, const Color(0xFF0D9488)],
+          FadeSlideIn(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(26),
+              child: Container(
+                decoration: const BoxDecoration(
+                  gradient: AppTheme.heroGradient,
                 ),
-              ),
               child: Stack(
                 children: [
                   Positioned(
@@ -259,6 +258,7 @@ class HomeScreen extends StatelessWidget {
                 ],
               ),
             ),
+          ),
           ),
           const SizedBox(height: 18),
 

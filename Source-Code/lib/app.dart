@@ -13,6 +13,7 @@ import 'screens/profile_screen.dart';
 import 'screens/progress_screen.dart';
 import 'screens/search_screen.dart';
 import 'theme/app_theme.dart';
+import 'widgets/fade_slide_in.dart';
 import 'widgets/responsive_layout.dart';
 
 class PrepwiseApp extends StatefulWidget {
@@ -196,7 +197,10 @@ class _PrepwiseAppState extends State<PrepwiseApp> {
               final useRail = constraints.maxWidth >= ResponsiveBreakpoints.rail;
               final extendedRail = constraints.maxWidth >= ResponsiveBreakpoints.desktop;
               final mainBody = ResponsiveContent(
-                child: IndexedStack(index: _selectedIndex, children: screens),
+                child: TabTransition(
+                  tabIndex: _selectedIndex,
+                  child: IndexedStack(index: _selectedIndex, children: screens),
+                ),
               );
 
               return Scaffold(

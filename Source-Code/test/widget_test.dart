@@ -245,7 +245,8 @@ void main() {
     expect(find.text('Everyday Vocabulary'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('good at'), 120, scrollable: learnVertical);
     expect(find.text('good at'), findsOneWidget);
-    await tester.ensureVisible(find.widgetWithText(ChoiceChip, 'Feelings'));
+    await tester.drag(learnVertical, const Offset(0, -140));
+    await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(ChoiceChip, 'Feelings'));
     await tester.pumpAndSettle();
     expect(find.text('interested in'), findsOneWidget);
