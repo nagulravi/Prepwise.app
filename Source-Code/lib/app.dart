@@ -13,6 +13,7 @@ import 'screens/profile_screen.dart';
 import 'screens/progress_screen.dart';
 import 'screens/search_screen.dart';
 import 'theme/app_theme.dart';
+import 'widgets/responsive_layout.dart';
 
 class PrepwiseApp extends StatefulWidget {
   const PrepwiseApp({super.key, this.controller});
@@ -190,68 +191,137 @@ class _PrepwiseAppState extends State<PrepwiseApp> {
           theme: AppTheme.light,
           darkTheme: AppTheme.dark,
           themeMode: _controller.themeMode,
-          home: Scaffold(
-            key: _scaffoldKey,
-            drawer: _PrepwiseDrawer(
-              controller: _controller,
-              selectedIndex: _selectedIndex,
-              onDestinationSelected: (index) {
-                _scaffoldKey.currentState?.closeDrawer();
-                _selectTab(index);
-              },
-              onOpenAuth: (mode) {
-                _scaffoldKey.currentState?.closeDrawer();
-                _openAuth(mode: mode);
-              },
-              onOpenLeaderboard: () {
-                _scaffoldKey.currentState?.closeDrawer();
-                _openLeaderboard();
-              },
-              onOpenBookmarks: () {
-                _scaffoldKey.currentState?.closeDrawer();
-                _openBookmarks();
-              },
-              onOpenSearch: () {
-                _scaffoldKey.currentState?.closeDrawer();
-                _openSearch();
-              },
-              onOpenProfile: () {
-                _scaffoldKey.currentState?.closeDrawer();
-                _openProfile();
-              },
-            ),
-            body: IndexedStack(index: _selectedIndex, children: screens),
-            bottomNavigationBar: NavigationBar(
-              selectedIndex: _selectedIndex,
-              onDestinationSelected: (index) => _selectTab(index),
-              destinations: const [
-                NavigationDestination(
-                  icon: Icon(Icons.home_outlined),
-                  selectedIcon: Icon(Icons.home_rounded),
-                  label: 'Home',
+          home: LayoutBuilder(
+            builder: (context, constraints) {
+              final useRail = constraints.maxWidth >= ResponsiveBreakpoints.rail;
+              final extendedRail = constraints.maxWidth >= ResponsiveBreakpoints.desktop;
+              final mainBody = ResponsiveContent(
+                child: IndexedStack(index: _selectedIndex, children: screens),
+              );
+
+              return Scaffold(
+                key: _scaffoldKey,
+                drawer: _PrepwiseDrawer(
+                  controller: _controller,
+                  selectedIndex: _selectedIndex,
+                  onDestinationSelected: (index) {
+                    _scaffoldKey.currentState?.closeDrawer();
+                    _selectTab(index);
+                  },
+                  onOpenAuth: (mode) {
+                    _scaffoldKey.currentState?.closeDrawer();
+                    _openAuth(mode: mode);
+                  },
+                  onOpenLeaderboard: () {
+                    _scaffoldKey.currentState?.closeDrawer();
+                    _openLeaderboard();
+                  },
+                  onOpenBookmarks: () {
+                    _scaffoldKey.currentState?.closeDrawer();
+                    _openBookmarks();
+                  },
+                  onOpenSearch: () {
+                    _scaffoldKey.currentState?.closeDrawer();
+                    _openSearch();
+                  },
+                  onOpenProfile: () {
+                    _scaffoldKey.currentState?.closeDrawer();
+                    _openProfile();
+                  },
                 ),
-                NavigationDestination(
-                  icon: Icon(Icons.dashboard_outlined),
-                  selectedIcon: Icon(Icons.dashboard_rounded),
-                  label: 'Dashboard',
-                ),
-                NavigationDestination(
-                  icon: Icon(Icons.menu_book_outlined),
-                  selectedIcon: Icon(Icons.menu_book_rounded),
-                  label: 'Learn',
-                ),
-                NavigationDestination(
-                  icon: Icon(Icons.quiz_outlined),
-                  selectedIcon: Icon(Icons.quiz_rounded),
-                  label: 'Practice',
-                ),
-                NavigationDestination(
-                  icon: Icon(Icons.insights_outlined),
-                  selectedIcon: Icon(Icons.insights_rounded),
-                  label: 'Progress',
-                ),
-              ],
-            ),
+                body: useRail
+                    ? Row(
+                        children: [
+                          NavigationRail(
+                            key: const ValueKey('adaptive_nav_rail'),
+                            selectedIndex: _selectedIndex,
+                            extended: extendedRail,
+                            labelType: extendedRail ? NavigationRailLabelType.none : NavigationRailLabelType.all,
+                            onDestinationSelected: (index) => _selectTab(index),
+                            leading: Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 12),
+                              child: extendedRail
+                                  ? Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Icon(Icons.auto_stories_rounded, color: AppTheme.primarySeed),
+                                        const SizedBox(width: 8),
+                                        const Text(
+                                          'Prepwise',
+                                          style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
+                                        ),
+                                      ],
+                                    )
+                                  : const Icon(Icons.auto_stories_rounded, color: AppTheme.primarySeed),
+                            ),
+                            destinations: const [
+                              NavigationRailDestination(
+                                icon: Icon(Icons.home_outlined),
+                                selectedIcon: Icon(Icons.home_rounded),
+                                label: Text('Home'),
+                              ),
+                              NavigationRailDestination(
+                                icon: Icon(Icons.dashboard_outlined),
+                                selectedIcon: Icon(Icons.dashboard_rounded),
+                                label: Text('Dashboard'),
+                              ),
+                              NavigationRailDestination(
+                                icon: Icon(Icons.menu_book_outlined),
+                                selectedIcon: Icon(Icons.menu_book_rounded),
+                                label: Text('Learn'),
+                              ),
+                              NavigationRailDestination(
+                                icon: Icon(Icons.quiz_outlined),
+                                selectedIcon: Icon(Icons.quiz_rounded),
+                                label: Text('Practice'),
+                              ),
+                              NavigationRailDestination(
+                                icon: Icon(Icons.insights_outlined),
+                                selectedIcon: Icon(Icons.insights_rounded),
+                                label: Text('Progress'),
+                              ),
+                            ],
+                          ),
+                          const VerticalDivider(width: 1),
+                          Expanded(child: mainBody),
+                        ],
+                      )
+                    : mainBody,
+                bottomNavigationBar: useRail
+                    ? null
+                    : NavigationBar(
+                        selectedIndex: _selectedIndex,
+                        onDestinationSelected: (index) => _selectTab(index),
+                        destinations: const [
+                          NavigationDestination(
+                            icon: Icon(Icons.home_outlined),
+                            selectedIcon: Icon(Icons.home_rounded),
+                            label: 'Home',
+                          ),
+                          NavigationDestination(
+                            icon: Icon(Icons.dashboard_outlined),
+                            selectedIcon: Icon(Icons.dashboard_rounded),
+                            label: 'Dashboard',
+                          ),
+                          NavigationDestination(
+                            icon: Icon(Icons.menu_book_outlined),
+                            selectedIcon: Icon(Icons.menu_book_rounded),
+                            label: 'Learn',
+                          ),
+                          NavigationDestination(
+                            icon: Icon(Icons.quiz_outlined),
+                            selectedIcon: Icon(Icons.quiz_rounded),
+                            label: 'Practice',
+                          ),
+                          NavigationDestination(
+                            icon: Icon(Icons.insights_outlined),
+                            selectedIcon: Icon(Icons.insights_rounded),
+                            label: 'Progress',
+                          ),
+                        ],
+                      ),
+              );
+            },
           ),
         );
       },

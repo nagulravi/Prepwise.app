@@ -363,25 +363,30 @@ class HomeScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 12),
-          GridView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: PrepositionCategory.values.length,
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              crossAxisSpacing: 12,
-              mainAxisSpacing: 12,
-              childAspectRatio: 1.08,
-            ),
-            itemBuilder: (context, index) {
-              final category = PrepositionCategory.values[index];
-              final total = PrepositionData.lessonsForCategory(category).length;
-              final completed = controller.completedInCategory(category);
-              return CategoryCard(
-                category: category,
-                completed: completed,
-                total: total,
-                onTap: () => onOpenCategory(category),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final columns = constraints.maxWidth >= 760 ? 4 : 2;
+              return GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: PrepositionCategory.values.length,
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: columns,
+                  crossAxisSpacing: 12,
+                  mainAxisSpacing: 12,
+                  childAspectRatio: columns == 4 ? 0.98 : 1.08,
+                ),
+                itemBuilder: (context, index) {
+                  final category = PrepositionCategory.values[index];
+                  final total = PrepositionData.lessonsForCategory(category).length;
+                  final completed = controller.completedInCategory(category);
+                  return CategoryCard(
+                    category: category,
+                    completed: completed,
+                    total: total,
+                    onTap: () => onOpenCategory(category),
+                  );
+                },
               );
             },
           ),

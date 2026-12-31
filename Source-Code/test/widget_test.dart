@@ -415,4 +415,15 @@ void main() {
     expect(find.text('First Step'), findsOneWidget);
     expect(find.text('Quiz Starter'), findsOneWidget);
   });
+
+  testWidgets('Responsive layout switches to NavigationRail on wide screens', (tester) async {
+    tester.view.physicalSize = const Size(1280, 800);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    final controller = PrepwiseController();
+    await tester.pumpWidget(PrepwiseApp(controller: controller));
+    expect(find.byKey(const ValueKey('adaptive_nav_rail')), findsOneWidget);
+    expect(find.byType(NavigationBar), findsNothing);
+  });
 }

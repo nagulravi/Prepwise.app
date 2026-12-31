@@ -2,7 +2,7 @@
 
 > **Platform:** Android & Web (Flutter)  
 > **Package ID:** `com.example.prepwise`  
-> **Version:** `v1.0.0` (Prompt 21 Milestone)  
+> **Version:** `v1.0.0` (Prompt 22 Milestone)  
 > **Status:** In Progress — Basic Prepositions section, Dashboard, Auth & Home built
 
 ---
@@ -41,6 +41,7 @@
 - **Everyday Vocabulary:** Collapsible `VocabularySection` in **Learn Guide** featuring 10 useful everyday word + preposition pairs (*good at, interested in, proud of, afraid of, depend on, listen to, wait for, apply for, belong to, similar to*) with group filters (*Skills*, *Feelings*, *Actions*, *Daily Use*), plain meanings, and example sentences.
 - **Basic Prepositions Made Simple:** Collapsible quick-start section in **Learn Guide** with a plain-English definition (*"What is a preposition?"*), visual **AT / ON / IN** cheat pills, and swipeable starter cards (`in`, `on`, `at`, `to`, `from`, `of`, `with`, `for`) linked directly to full lesson sheets.
 - **Learn Guide:** 28 curated offline lessons across **Place** (*in, on, at, between, among, under, behind, beside*), **Time** (*at, on, in, since, for, until, before, after*), **Direction** (*to, into, through, across, from, toward, out of*), and **Cause & Agent**, with live search, category filter chips, saved/bookmark filter, and rich bottom-sheet detail views showing rules, memory tips, examples, and *Incorrect vs. Correct* comparisons.
+- **Responsive Mobile / Tablet / Desktop Layout:** Adaptive `ResponsiveBreakpoints` & `ResponsiveContent` shell switching between bottom `NavigationBar` (mobile), compact `NavigationRail` (tablet landscape), and extended `NavigationRail` (desktop), plus 2/4-column responsive category grid.
 - **User Profile & Achievements:** Dedicated `ProfileScreen` showing learner avatar/initials, account controls, 6-metric learning progress grid, and 8 dynamically unlocked achievement badges (*First Step, Quiz Starter, High Flyer, XP Collector, Bookmark Pro, Daily Champion, Dedicated Scholar, Preposition Master*).
 - **Unified Search:** Dedicated `SearchScreen` finding **Preposition Lessons**, **Everyday Vocabulary**, and **Example Sentences** simultaneously with scope filter chips (*All, Lessons, Vocabulary, Examples*) and quick search suggestion tags.
 - **Saved Lessons / Bookmarks:** Dedicated `BookmarksScreen` for saving and revising difficult preposition lessons with category filters, bookmark toggle snackbar confirmations, individual remove, and clear-all dialog (accessible from Home Quick Menu & Navigation Drawer).
@@ -137,5 +138,6 @@ flutter run
 | Prompt 19 | Bookmarks & Saved Lessons | Added dedicated `BookmarksScreen` with category filters, `clearBookmarks()`, snackbar feedback on save/remove, and Home/Drawer navigation. |
 | Prompt 20 | Unified Search | Added `SearchScreen` searching preposition lessons, everyday vocabulary, and example sentences with scope filters and quick search chips. |
 | Prompt 21 | User Profile & Achievements | Added `ProfileScreen` showing account info, 6-metric progress grid, and 8 dynamically unlocked achievement badges wired to Home avatar & Drawer. |
+| Prompt 22 | Responsive Design | Added `ResponsiveBreakpoints`/`ResponsiveContent` with adaptive `NavigationRail` for tablet/desktop, centered max-width layouts, and 2/4-column Home category grid. |
 
 Full commit-by-commit progression history is recorded in [CHANGELOG.md](CHANGELOG.md).
