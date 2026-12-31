@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/preposition_models.dart';
 import '../providers/prepwise_controller.dart';
 import '../theme/app_theme.dart';
+import 'preposition_visual_diagram.dart';
 
 Future<void> showLessonDetailSheet({
   required BuildContext context,
@@ -81,7 +82,13 @@ Future<void> showLessonDetailSheet({
                       ),
                     ],
                   ),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 16),
+                  PrepositionVisualDiagram(
+                    word: lesson.word,
+                    color: lesson.category.color,
+                    height: 108,
+                  ),
+                  const SizedBox(height: 18),
                   Text('Core Rule', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
                   const SizedBox(height: 6),
                   Text(lesson.rule, style: theme.textTheme.bodyLarge),

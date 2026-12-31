@@ -239,4 +239,18 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('interested in'), findsOneWidget);
   });
+
+  testWidgets('Visual Examples section renders illustrated diagrams', (tester) async {
+    final controller = PrepwiseController();
+    await tester.pumpWidget(PrepwiseApp(controller: controller));
+    await tester.tap(find.text('Learn').last);
+    await tester.pumpAndSettle();
+    final learnVertical = find.descendant(
+      of: find.byType(LearnScreen),
+      matching: find.byWidgetPredicate((w) => w is Scrollable && w.axisDirection == AxisDirection.down),
+    );
+    await tester.scrollUntilVisible(find.text('Visual Examples'), 200, scrollable: learnVertical);
+    expect(find.text('Visual Examples'), findsOneWidget);
+    expect(find.text('Inside the box'), findsOneWidget);
+  });
 }

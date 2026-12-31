@@ -2,7 +2,7 @@
 
 > **Platform:** Android & Web (Flutter)  
 > **Package ID:** `com.example.prepwise`  
-> **Version:** `v1.0.0` (Prompt 9 Milestone)  
+> **Version:** `v1.0.0` (Prompt 10 Milestone)  
 > **Status:** In Progress — Basic Prepositions section, Dashboard, Auth & Home built
 
 ---
@@ -37,6 +37,7 @@
 - **Learning Categories Dashboard:** Dedicated `DashboardScreen` tab displaying all 4 preposition categories (**Place**, **Time**, **Direction**, **Cause & Agent**) with summary KPIs, status filters (*All*, *In Progress*, *Not Started*, *Mastered*), word previews, mastery bars, and direct **Study** / **Practice** launchers.
 - **User Registration & Login (Offline Demo Auth):** Full Material 3 `AuthScreen` with Login/Register switcher, real-time field validation (full name, email format, password length/complexity & strength bar, confirm password match, duplicate email check), show/hide password toggles, inline error feedback, local salted digest storage via `shared_preferences`, personalized greeting by first name, and Sign Out in the Navigation Drawer. *(Note: local offline demo accounts only — no cloud backend.)*
 - **Navigation Menu & Drawer:** Responsive Material 3 bottom `NavigationBar` paired with a slide-out `NavigationDrawer` containing app branding, mastered lessons count, destinations, Dark Mode toggle, and Account controls.
+- **Visual Illustrated Examples:** Custom-painted `PrepositionVisualDiagram` diagrams explaining spatial, movement, and timeline prepositions (*in, on, under, behind, beside, between, among, into, out of, through, across, before, after, since, for, until*) in both a collapsible **Visual Examples** gallery and every lesson detail sheet.
 - **Everyday Vocabulary:** Collapsible `VocabularySection` in **Learn Guide** featuring 10 useful everyday word + preposition pairs (*good at, interested in, proud of, afraid of, depend on, listen to, wait for, apply for, belong to, similar to*) with group filters (*Skills*, *Feelings*, *Actions*, *Daily Use*), plain meanings, and example sentences.
 - **Basic Prepositions Made Simple:** Collapsible quick-start section in **Learn Guide** with a plain-English definition (*"What is a preposition?"*), visual **AT / ON / IN** cheat pills, and swipeable starter cards (`in`, `on`, `at`, `to`, `from`, `of`, `with`, `for`) linked directly to full lesson sheets.
 - **Learn Guide:** 28 curated offline lessons across **Place** (*in, on, at, between, among, under, behind, beside*), **Time** (*at, on, in, since, for, until, before, after*), **Direction** (*to, into, through, across, from, toward, out of*), and **Cause & Agent**, with live search, category filter chips, saved/bookmark filter, and rich bottom-sheet detail views showing rules, memory tips, examples, and *Incorrect vs. Correct* comparisons.
@@ -115,5 +116,6 @@ flutter run
 | Prompt 7 | Prepositions of Time | Expanded `at`, `on`, `in` examples and added `before` and `after` Time lessons plus 2 Time quiz questions (26 lessons, 20 questions). |
 | Prompt 8 | Prepositions of Direction | Added `toward` and `out of` Direction & Movement lessons with practical examples and 2 quiz questions (28 lessons, 22 questions). |
 | Prompt 9 | Everyday Vocabulary | Added collapsible `VocabularySection` in Learn with 10 everyday word + preposition pairs, group filters, meanings, and examples. |
+| Prompt 10 | Visual Illustrated Examples | Added `PrepositionVisualDiagram` (`CustomPaint`) and collapsible `VisualExamplesSection` gallery in Learn plus diagrams inside lesson detail sheets. |
 
 Full commit-by-commit progression history is recorded in [CHANGELOG.md](CHANGELOG.md).
