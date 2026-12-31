@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [ea99e56] - 2026-12-31 15:20:10 IST
+
+- **Progression**: `cd489f3` --> `cdd8297` --> `ea99e56`
+- **Old Commit Hash**: `cd489f3`
+- **New Commit Hash**: `ea99e56`
+- **Timestamp (IST)**: `2026-12-31 15:20:10 IST`
+- **Commit Message**: `feat(leaderboard): add motivational leaderboard screen with demo benchmarks`
+
+### Progression Summary
+Added `LeaderboardScreen` displaying live learner XP, rank badge, accuracy %, and quiz count dynamically sorted alongside offline demo peer benchmarks.
+Included a clear note labeling peer rows as offline local sample benchmarks.
+Wired leaderboard access from the Progress header trophy icon and the Navigation Drawer.
+Updated `README.md` and added widget test coverage; verified `flutter analyze` (0 issues) and `flutter test` (20/20 passed).
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/`.
+Per workflow safety rules, keylogger log contents were not read or committed.
+
+---
+
 ## [cd489f3] - 2026-12-31 15:18:31 IST
 
 - **Progression**: `1f0cbae` --> `fce4abb` --> `cd489f3`
