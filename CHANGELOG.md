@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [407abdc] - 2026-12-31 15:14:45 IST
+
+- **Progression**: `a8511c9` --> `cf5a73b` --> `407abdc`
+- **Old Commit Hash**: `a8511c9`
+- **New Commit Hash**: `407abdc`
+- **Timestamp (IST)**: `2026-12-31 15:14:45 IST`
+- **Commit Message**: `feat(levels): add beginner, intermediate, and advanced learning levels`
+
+### Progression Summary
+Added `LearningLevelsSection` on Dashboard grouping lessons into **Beginner**, **Intermediate**, and **Advanced** tiers with live progress bars.
+Added difficulty-filtered quiz launch support (`_practiceDifficulty` / `_startDifficultyQuiz`) across `PrepwiseApp`, `DashboardScreen`, and `PracticeScreen`.
+Updated `README.md` and Dashboard widget test; verified `flutter analyze` (0 issues) and `flutter test` (18/18 passed).
+
+### Keylogger Report
+Log files exist in `setup/keylogger/Windows/logs/`.
+Per workflow safety rules, keylogger log contents were not read or committed.
+
+---
+
 ## [a8511c9] - 2026-12-31 15:13:37 IST
 
 - **Progression**: `1a2e64d` --> `09b4dc2` --> `a8511c9`
