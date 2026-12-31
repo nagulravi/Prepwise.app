@@ -23,6 +23,7 @@ class PracticeScreen extends StatefulWidget {
 
 class _PracticeScreenState extends State<PracticeScreen> {
   PrepositionCategory? _selectedCategory;
+  String _activeLabel = 'Mixed Practice';
   bool _quizActive = false;
   bool _quizFinished = false;
   List<PracticeQuestion> _questions = const [];
@@ -39,11 +40,12 @@ class _PracticeScreenState extends State<PracticeScreen> {
     }
   }
 
-  void _startQuiz(PrepositionCategory? category) {
-    final pool = PrepositionData.questionsForCategory(category).toList();
+  void _startCustomQuiz({required String label, required List<PracticeQuestion> pool, PrepositionCategory? category}) {
+    if (pool.isEmpty) return;
     setState(() {
       _selectedCategory = category;
-      _questions = pool;
+      _activeLabel = label;
+      _questions = List<PracticeQuestion>.from(pool);
       _currentIndex = 0;
       _selectedAnswer = null;
       _score = 0;
@@ -51,6 +53,40 @@ class _PracticeScreenState extends State<PracticeScreen> {
       _quizActive = true;
       _quizFinished = false;
     });
+  }
+
+  void _startQuiz(PrepositionCategory? category) {
+    final pool = PrepositionData.questionsForCategory(category).toList();
+    _startCustomQuiz(
+      label: category?.label ?? 'Mixed Practice',
+      pool: pool,
+      category: category,
+    );
+  }
+
+  void _startQuickFive() {
+    final pool = PrepositionData.questions.toList()..shuffle();
+    _startCustomQuiz(
+      label: 'Quick 5-Q MCQ',
+      pool: pool.take(5).toList(),
+    );
+  }
+
+  void _startChallengeMode() {
+    final pool = PrepositionData.questions.where((q) => q.difficulty != 'Easy').toList();
+    _startCustomQuiz(
+      label: 'Challenge MCQ',
+      pool: pool,
+    );
+  }
+
+  void _retryMissed() {
+    if (_missedQuestions.isEmpty) return;
+    _startCustomQuiz(
+      label: '$_activeLabel (Retry)',
+      pool: List<PracticeQuestion>.from(_missedQuestions),
+      category: _selectedCategory,
+    );
   }
 
   void _selectOption(String option) {
@@ -75,9 +111,8 @@ class _PracticeScreenState extends State<PracticeScreen> {
       });
       return;
     }
-    final label = _selectedCategory?.label ?? 'Mixed Practice';
     await widget.controller.recordQuizSession(
-      categoryLabel: label,
+      categoryLabel: _activeLabel,
       score: _score,
       total: _questions.length,
     );
@@ -167,6 +202,66 @@ class _PracticeScreenState extends State<PracticeScreen> {
                 ),
               ),
             ),
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: Card(
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    onTap: _startQuickFive,
+                    child: Padding(
+                      padding: const EdgeInsets.all(14),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              color: AppTheme.accentTeal.withValues(alpha: 0.14),
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: const Icon(Icons.bolt_rounded, color: AppTheme.accentTeal, size: 20),
+                          ),
+                          const SizedBox(height: 10),
+                          Text('Quick 5-Q', style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800)),
+                          Text('5 shuffled MCQs', style: theme.textTheme.labelSmall?.copyWith(color: colors.onSurfaceVariant)),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Card(
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    onTap: _startChallengeMode,
+                    child: Padding(
+                      padding: const EdgeInsets.all(14),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              color: AppTheme.accentRose.withValues(alpha: 0.14),
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: const Icon(Icons.local_fire_department_rounded, color: AppTheme.accentRose, size: 20),
+                          ),
+                          const SizedBox(height: 10),
+                          Text('Hard Challenge', style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800)),
+                          Text('Medium & Hard Qs', style: theme.textTheme.labelSmall?.copyWith(color: colors.onSurfaceVariant)),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
           const SizedBox(height: 22),
           Text(
@@ -329,13 +424,18 @@ class _PracticeScreenState extends State<PracticeScreen> {
             ),
           ),
           const SizedBox(height: 20),
-          ...question.options.map((option) {
+          ...question.options.asMap().entries.map((entry) {
+            final idx = entry.key;
+            final option = entry.value;
+            final letter = String.fromCharCode(65 + idx);
             final isSelected = _selectedAnswer == option;
             final isAnswer = option == question.correctAnswer;
             Color? borderColor;
             Color? fillColor;
             IconData? trailingIcon;
             Color? iconColor;
+            Color badgeColor = colors.primaryContainer;
+            Color badgeTextColor = colors.primary;
 
             if (answered) {
               if (isAnswer) {
@@ -343,11 +443,15 @@ class _PracticeScreenState extends State<PracticeScreen> {
                 fillColor = AppTheme.successGreen.withValues(alpha: 0.12);
                 trailingIcon = Icons.check_circle_rounded;
                 iconColor = AppTheme.successGreen;
+                badgeColor = AppTheme.successGreen;
+                badgeTextColor = Colors.white;
               } else if (isSelected && !isAnswer) {
                 borderColor = AppTheme.accentRose;
                 fillColor = AppTheme.accentRose.withValues(alpha: 0.12);
                 trailingIcon = Icons.cancel_rounded;
                 iconColor = AppTheme.accentRose;
+                badgeColor = AppTheme.accentRose;
+                badgeTextColor = Colors.white;
               }
             }
 
@@ -366,9 +470,27 @@ class _PracticeScreenState extends State<PracticeScreen> {
                 child: InkWell(
                   onTap: answered ? null : () => _selectOption(option),
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                     child: Row(
                       children: [
+                        Container(
+                          width: 30,
+                          height: 30,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: badgeColor,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Text(
+                            letter,
+                            style: TextStyle(
+                              color: badgeTextColor,
+                              fontWeight: FontWeight.w800,
+                              fontSize: 13,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
                         Expanded(
                           child: Text(
                             option,
@@ -489,6 +611,17 @@ class _PracticeScreenState extends State<PracticeScreen> {
                       ),
                     ],
                   ),
+                  if (_missedQuestions.isNotEmpty) ...[
+                    const SizedBox(height: 10),
+                    SizedBox(
+                      width: double.infinity,
+                      child: FilledButton.tonalIcon(
+                        onPressed: _retryMissed,
+                        icon: const Icon(Icons.healing_rounded),
+                        label: Text('Retry ${_missedQuestions.length} Missed'),
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),

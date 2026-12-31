@@ -253,4 +253,20 @@ void main() {
     expect(find.text('Visual Examples'), findsOneWidget);
     expect(find.text('Inside the box'), findsOneWidget);
   });
+
+  testWidgets('Practice hub launches Quick 5-Q MCQ with A-D badges', (tester) async {
+    final controller = PrepwiseController();
+    await tester.pumpWidget(PrepwiseApp(controller: controller));
+    await tester.tap(find.text('Practice').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Quick 5-Q'), findsOneWidget);
+    expect(find.text('Hard Challenge'), findsOneWidget);
+    await tester.tap(find.text('Quick 5-Q'));
+    await tester.pumpAndSettle();
+    expect(find.text('1/5'), findsOneWidget);
+    expect(find.text('A'), findsOneWidget);
+    expect(find.text('B'), findsOneWidget);
+    expect(find.text('C'), findsOneWidget);
+    expect(find.text('D'), findsOneWidget);
+  });
 }
